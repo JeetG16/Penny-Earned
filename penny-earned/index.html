@@ -1,0 +1,1563 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penny Earned — Campus Recruitment Ecosystem</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] },
+          colors: { darkbg: '#141418', pearl: '#f4f4f6' },
+          boxShadow: {
+            'pe-glow': '0 8px 28px -4px rgba(107,33,168,0.22), 0 2px 8px rgba(0,0,0,0.06)',
+            'pe-card': '0 4px 20px -2px rgba(0,0,0,0.06), 0 0 0 1px rgba(161,161,170,0.18)',
+            'pe-metallic': 'inset 0 1px 0 rgba(255,255,255,0.25), 0 4px 16px rgba(107,33,168,0.15)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    /* Metallic grey + white base with subtle purple sheen */
+    .mesh-bg {
+      background-color: #f4f4f6;
+      background-image:
+        linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(228,228,231,0.4) 50%, rgba(255,255,255,0.8) 100%),
+        radial-gradient(ellipse 80% 50% at 15% 20%, rgba(147,51,234,0.06), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 80%, rgba(161,161,170,0.12), transparent);
+    }
+    .dark .mesh-bg {
+      background-color: #141418;
+      background-image:
+        linear-gradient(160deg, rgba(30,30,36,0.95) 0%, rgba(20,20,24,1) 100%),
+        radial-gradient(ellipse 70% 50% at 20% 30%, rgba(147,51,234,0.08), transparent),
+        radial-gradient(ellipse 50% 40% at 80% 70%, rgba(113,113,122,0.1), transparent);
+    }
+    /* Metallic purple gradient text */
+    .pe-gradient-text {
+      background: linear-gradient(135deg, #52525b 0%, #9333ea 45%, #c4b5fd 70%, #7e22ce 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: shimmer 8s ease-in-out infinite;
+    }
+    /* Metallic purple button — silver highlight on top edge */
+    .pe-btn {
+      background: linear-gradient(180deg, #a855f7 0%, #7e22ce 45%, #6b21a8 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 14px rgba(107,33,168,0.3);
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+    }
+    .pe-btn:hover { filter: brightness(1.08); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 8px 24px rgba(107,33,168,0.35); }
+    .pe-metallic-badge {
+      background: linear-gradient(135deg, #e4e4e7, #fafafa, #d4d4d8);
+      border: 1px solid rgba(161,161,170,0.4);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .dark .pe-metallic-badge {
+      background: linear-gradient(135deg, #3f3f46, #52525b, #27272a);
+      border-color: rgba(113,113,122,0.4);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    /* White/grey glass cards with metallic purple hover rim */
+    .pe-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(244,244,246,0.88));
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(212,212,216,0.6);
+      box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.9);
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+    }
+    .dark .pe-card {
+      background: linear-gradient(145deg, rgba(39,39,42,0.9), rgba(24,24,27,0.85));
+      border-color: rgba(63,63,70,0.6);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+    .pe-card:hover { border-color: rgba(147,51,234,0.35); box-shadow: 0 8px 28px -4px rgba(107,33,168,0.12), inset 0 1px 0 rgba(255,255,255,0.9); }
+    .dark .pe-card:hover { border-color: rgba(168,85,247,0.3); }
+    .pe-logo {
+      background: linear-gradient(145deg, #d4d4d8 0%, #9333ea 40%, #6b21a8 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 4px 16px rgba(107,33,168,0.25);
+    }
+    .nav-link:hover { color: #7e22ce; }
+    .dark .nav-link:hover { color: #c4b5fd; }
+    @keyframes shimmer { 0%, 100% { background-position: 0% center; } 50% { background-position: 100% center; } }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+    .hero-float { animation: float 6s ease-in-out infinite; }
+    .page { display: none; animation: fadeIn 0.4s cubic-bezier(0.22,1,0.36,1); }
+    .page.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .kanban-col.drag-over { background: rgba(147,51,234,0.08); border-color: rgba(126,34,206,0.4); }
+    .candidate-card.dragging { opacity: 0.5; transform: scale(0.98); }
+    .toggle-switch input:checked + .slider { background: linear-gradient(180deg, #a855f7, #6b21a8); box-shadow: inset 0 1px 0 rgba(255,255,255,0.2); }
+    .toggle-switch input:checked + .slider:before { transform: translateX(1.25rem); }
+    .calendar-day.has-event::after {
+      content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+      width: 6px; height: 6px; border-radius: 50%;
+    }
+    .calendar-day.event-violet::after { background: #9333ea; }
+    .calendar-day.event-emerald::after { background: #71717a; }
+    .calendar-day.event-amber::after { background: #a1a1aa; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #a1a1aa, #9333ea); border-radius: 3px; }
+    .dark ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #52525b, #7e22ce); }
+    .trending-scroll::-webkit-scrollbar { height: 4px; }
+    .trending-widget:hover { transform: translateY(-3px); }
+    #mainHeader { border-bottom: 1px solid rgba(212,212,216,0.7); }
+    .dark #mainHeader { border-bottom-color: rgba(63,63,70,0.8); }
+    .trending-banner {
+      background: linear-gradient(145deg, rgba(255,255,255,0.9), rgba(244,244,246,0.85));
+      border: 1px solid rgba(212,212,216,0.5);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,1);
+    }
+    .dark .trending-banner {
+      background: linear-gradient(145deg, rgba(39,39,42,0.85), rgba(24,24,27,0.9));
+      border-color: rgba(63,63,70,0.5);
+    }
+    /* Skill Web canvas */
+    .skill-web-canvas { position: relative; min-height: 420px; background: linear-gradient(145deg, rgba(250,250,252,0.95), rgba(244,244,246,0.9)); border-radius: 1.5rem; overflow: hidden; }
+    .dark .skill-web-canvas { background: linear-gradient(145deg, rgba(30,30,36,0.95), rgba(20,20,24,0.9)); }
+    .skill-web-canvas::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: radial-gradient(circle, rgba(147,51,234,0.08) 1px, transparent 1px);
+      background-size: 24px 24px; pointer-events: none;
+    }
+    .skill-web-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .skill-node {
+      position: absolute; z-index: 2; transform: translate(-50%, -50%);
+      min-width: 88px; padding: 8px 12px; border-radius: 9999px; text-align: center;
+      font-size: 11px; font-weight: 700; cursor: grab; user-select: none;
+      background: linear-gradient(145deg, #fff, #f4f4f5);
+      border: 2px solid rgba(147,51,234,0.35);
+      box-shadow: 0 4px 14px rgba(107,33,168,0.12), inset 0 1px 0 rgba(255,255,255,0.9);
+      transition: box-shadow 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .dark .skill-node { background: linear-gradient(145deg, #3f3f46, #27272a); border-color: rgba(168,85,247,0.4); color: #fafafa; }
+    .skill-node:hover { border-color: rgba(147,51,234,0.6); box-shadow: 0 6px 20px rgba(107,33,168,0.2); }
+    .skill-node.selected { border-color: #9333ea; box-shadow: 0 0 0 3px rgba(147,51,234,0.25); transform: translate(-50%, -50%) scale(1.06); }
+    .skill-node.readonly { cursor: default; }
+    .skill-node .node-level { display: block; font-size: 9px; font-weight: 600; color: #9333ea; margin-top: 2px; }
+    .skill-web-edge { stroke: rgba(147,51,234,0.45); stroke-width: 2; fill: none; }
+    .dark .skill-web-edge { stroke: rgba(168,85,247,0.5); }
+    .connect-mode .skill-web-canvas { cursor: crosshair; }
+  </style>
+</head>
+<body class="bg-pearl text-zinc-800 dark:bg-darkbg dark:text-zinc-100 transition-colors duration-500 min-h-screen mesh-bg">
+
+<!-- ========== FIXED HEADER ========== -->
+<header id="mainHeader" class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-white/80 dark:bg-darkbg/80 shadow-pe-card">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <a href="#" onclick="navigateTo('home'); return false;" class="flex items-center gap-2 shrink-0">
+      <span class="w-9 h-9 rounded-xl pe-logo flex items-center justify-center text-white font-bold text-sm shadow-pe-glow hero-float">PE</span>
+      <span class="font-bold text-lg hidden sm:block">Penny <span class="pe-gradient-text">Earned</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-1 text-sm font-medium">
+      <button onclick="navigateTo('home')" class="nav-link px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Home</button>
+      <button onclick="navigateTo('searchResults')" class="nav-link px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Jobs</button>
+      <button id="skillWebNav" onclick="navigateTo('skillWebPage')" class="nav-link hidden px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition text-purple-700 dark:text-purple-400"><i class="fa-solid fa-circle-nodes mr-1"></i>Skill Web</button>
+      <button onclick="navigateTo('aboutPage')" class="nav-link px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">About</button>
+      <button onclick="navigateTo('privacySettingsPage')" class="nav-link px-3 py-2 rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">Privacy</button>
+    </nav>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="darkModeToggle" onclick="toggleDarkMode()" class="w-10 h-10 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800/60 hover:scale-110 hover:shadow-pe-glow transition" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon dark:hidden text-zinc-600"></i>
+        <i class="fa-solid fa-sun hidden dark:inline text-purple-500"></i>
+      </button>
+      <div id="guestControls" class="flex items-center gap-2">
+        <button onclick="openLoginModal()" class="pe-btn px-5 py-2 rounded-full text-sm font-semibold text-white shadow-pe-glow hover:scale-105 active:scale-95 transition">Login</button>
+      </div>
+      <div id="loggedInControls" class="hidden items-center gap-2">
+        <button class="w-10 h-10 rounded-full flex items-center justify-center bg-zinc-100 dark:bg-zinc-800 relative">
+          <i class="fa-regular fa-bell text-zinc-600 dark:text-zinc-300"></i>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+        <button id="profileBtn" onclick="goToDashboard()" class="w-10 h-10 rounded-full bg-gradient-to-br from-zinc-400 to-purple-700 flex items-center justify-center text-white font-bold text-sm shadow-md hover:scale-105 transition" title="Dashboard">G</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="pt-20 pb-16 max-w-7xl mx-auto px-4 sm:px-6">
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <section class="py-12 sm:py-20 text-center">
+    <span class="inline-block px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest bg-gradient-to-r from-zinc-100 to-white dark:from-zinc-800/60 dark:to-zinc-900/40 text-zinc-700 dark:text-purple-300 mb-6 border border-zinc-300/60 dark:border-zinc-700/50">✦ Campus Recruitment Ecosystem</span>
+    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-6 leading-tight">Where Ambition Meets<br/><span class="pe-gradient-text">Limitless Opportunity</span></h1>
+    <p class="text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto mb-10 text-lg">Connect students, employers, and placement officers on one intelligent platform.</p>
+    <div class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2 p-2 rounded-2xl pe-card shadow-pe-glow">
+      <div class="flex-1 flex items-center gap-3 px-4">
+        <i class="fa-solid fa-magnifying-glass text-zinc-400"></i>
+        <input id="heroSearch" type="text" placeholder="Search jobs, companies, skills..." class="w-full bg-transparent outline-none text-zinc-800 dark:text-zinc-100 placeholder-zinc-400" onkeydown="if(event.key==='Enter'){performSearch(this.value)}"/>
+      </div>
+      <button onclick="performSearch(document.getElementById('heroSearch').value)" class="pe-btn px-8 py-3 rounded-xl font-semibold text-white shadow-pe-glow hover:scale-[1.02] active:scale-95 transition">Search</button>
+    </div>
+  </section>
+
+  <!-- Today's Headlines -->
+  <section class="mb-10 sm:mb-12">
+    <div class="rounded-3xl pe-card shadow-pe-card overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-6 py-4 border-b border-zinc-200/70 dark:border-zinc-700/60 bg-zinc-50/80 dark:bg-zinc-800/40">
+        <div class="flex items-center gap-3">
+          <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-zinc-400 via-purple-600 to-purple-800 flex items-center justify-center text-white shadow-md">
+            <i class="fa-solid fa-newspaper"></i>
+          </span>
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold">Today's Headlines</h2>
+            <p class="text-xs text-zinc-500">Top 3 breakthroughs in tech & related domains · <span id="headlinesDate"></span></p>
+          </div>
+        </div>
+        <button onclick="refreshHeadlines()" class="self-start sm:self-center px-4 py-2 rounded-full text-xs font-semibold text-zinc-600 dark:text-zinc-300 bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 hover:border-purple-500 transition flex items-center gap-2">
+          <i id="headlinesRefreshIcon" class="fa-solid fa-arrows-rotate"></i> Refresh
+        </button>
+      </div>
+      <div id="headlinesContent" class="p-4 sm:p-6">
+        <div id="headlinesLoading" class="flex items-center justify-center gap-3 py-8 text-zinc-500">
+          <i class="fa-solid fa-circle-notch fa-spin text-purple-600"></i>
+          <span class="text-sm">Fetching today's top headlines...</span>
+        </div>
+        <div id="headlinesList" class="hidden grid gap-3 sm:grid-cols-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What's Trending Banner -->
+  <section class="mb-14 sm:mb-16">
+    <div class="rounded-3xl trending-banner p-6 sm:p-8 shadow-pe-card backdrop-blur-md relative overflow-hidden">
+      <div class="absolute -top-20 -right-20 w-64 h-64 bg-purple-500/8 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-zinc-300/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider pe-metallic-badge text-zinc-700 dark:text-zinc-300 mb-3">
+            <i class="fa-solid fa-fire-flame-curved"></i> Hot Right Now
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-2">
+            <i class="fa-solid fa-arrow-trend-up text-purple-600"></i> What's Trending
+          </h2>
+          <p class="text-zinc-600 dark:text-zinc-400 text-sm mt-2 max-w-xl">Explore the fastest-growing job genres on campus — and the skills you need to land them.</p>
+        </div>
+        <button onclick="navigateTo('searchResults')" class="shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold text-purple-700 dark:text-purple-300 bg-white/80 dark:bg-zinc-900/50 border border-zinc-300 dark:border-zinc-700/60 hover:scale-105 transition shadow-sm">
+          View all genres <i class="fa-solid fa-arrow-right ml-1"></i>
+        </button>
+      </div>
+      <div id="trendingWidgets" class="trending-scroll flex gap-4 overflow-x-auto pb-2 snap-x snap-mandatory"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold mb-6 flex items-center gap-2"><i class="fa-solid fa-star text-purple-500 animate-pulse"></i> Featured Opportunities</h2>
+    <div id="featuredJobs" class="grid md:grid-cols-3 gap-6"></div>
+  </section>
+</div>
+
+<!-- SEARCH RESULTS -->
+<div id="searchResults" class="page">
+  <h1 class="text-2xl font-bold mb-6">Search Results <span id="searchCount" class="text-purple-700 dark:text-purple-400"></span></h1>
+  <div class="flex flex-col lg:flex-row gap-6">
+    <aside class="lg:w-72 shrink-0 rounded-3xl pe-card p-6 shadow-pe-card h-fit">
+      <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-filter text-purple-600"></i> Filters</h3>
+      <div class="mb-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Job Type</p>
+        <div id="filterJobType" class="space-y-2"></div>
+      </div>
+      <div class="mb-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Experience</p>
+        <div id="filterExperience" class="space-y-2"></div>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-3">Skills</p>
+        <div id="filterSkills" class="space-y-2 max-h-48 overflow-y-auto"></div>
+      </div>
+      <button onclick="clearFilters()" class="mt-6 w-full py-2 text-sm text-zinc-500 hover:text-purple-600 transition">Clear all filters</button>
+    </aside>
+    <div id="searchResultsList" class="flex-1 grid gap-4"></div>
+  </div>
+</div>
+
+<!-- JOB DETAILS -->
+<div id="jobDetails" class="page">
+  <button onclick="navigateTo('searchResults')" class="mb-6 text-sm text-purple-700 dark:text-purple-400 hover:underline flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Back to results</button>
+  <div id="jobDetailsContent" class="rounded-3xl pe-card p-8 shadow-pe-card"></div>
+</div>
+
+<!-- EMPLOYER DASHBOARD -->
+<div id="employerDashboardPage" class="page">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold">Employer Dashboard</h1>
+    <p class="text-zinc-600 dark:text-zinc-400 mt-1">Manage campus hiring at scale</p>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div onclick="navigateTo('atsTrackingPage')" class="rounded-3xl bg-gradient-to-br from-zinc-500 via-purple-700 to-purple-900 p-6 text-white shadow-pe-glow cursor-pointer hover:scale-[1.03] hover:-translate-y-0.5 transition-all col-span-1 md:col-span-2">
+      <i class="fa-solid fa-building-columns text-3xl mb-3 opacity-80"></i>
+      <h3 class="text-xl font-bold">Campus Hub</h3>
+      <p class="text-purple-100 text-sm mt-1">Post drives & manage university partnerships</p>
+      <span class="inline-block mt-4 text-sm font-semibold">Enter Hub →</span>
+    </div>
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+      <p class="text-sm text-zinc-500">Total Applicants</p>
+      <p class="text-3xl font-extrabold mt-1"><span class="stat-count" data-target="1247">0</span></p>
+      <span class="inline-block mt-2 px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">+12%</span>
+    </div>
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+      <p class="text-sm text-zinc-500">Active Jobs</p>
+      <p class="text-3xl font-extrabold mt-1"><span class="stat-count" data-target="18">0</span></p>
+    </div>
+  </div>
+  <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-xl font-bold">Active Postings</h2>
+      <button onclick="navigateTo('atsTrackingPage')" class="px-5 py-2 rounded-full text-sm font-semibold text-white pe-btn shadow-pe-glow hover:scale-105 active:scale-95 transition">Manage ATS</button>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="text-left text-zinc-500 border-b border-zinc-200 dark:border-zinc-700">
+          <th class="pb-3 pr-4">Title</th><th class="pb-3 pr-4">Company</th><th class="pb-3 pr-4">Location</th><th class="pb-3 pr-4">Applicants</th><th class="pb-3">Status</th>
+        </tr></thead>
+        <tbody id="employerJobsTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ATS KANBAN -->
+<div id="atsTrackingPage" class="page">
+  <div class="flex flex-wrap justify-between items-center gap-4 mb-6">
+    <div>
+      <button onclick="navigateTo('employerDashboardPage')" class="text-sm text-purple-700 dark:text-purple-400 hover:underline mb-2 flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>
+      <h1 class="text-3xl font-bold">ATS Tracking</h1>
+      <p class="text-zinc-600 dark:text-zinc-400 text-sm">Drag candidates between pipeline stages</p>
+    </div>
+    <select id="atsJobFilter" onchange="renderKanban()" class="px-4 py-2 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm"></select>
+  </div>
+  <div id="kanbanBoard" class="flex gap-4 overflow-x-auto pb-4 min-h-[480px]"></div>
+</div>
+
+<!-- TPO DASHBOARD -->
+<div id="tpoDashboardPage" class="page">
+  <div class="mb-8"><h1 class="text-3xl font-bold">TPO Control Center</h1><p class="text-zinc-600 dark:text-zinc-400 mt-1">University Placement Officer Dashboard</p></div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+      <p class="text-sm text-zinc-500">Upcoming Drives</p>
+      <p class="text-3xl font-extrabold mt-1"><span class="stat-count" data-target="7">0</span></p>
+    </div>
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+      <p class="text-sm text-zinc-500">Active Partners</p>
+      <p class="text-3xl font-extrabold mt-1"><span class="stat-count" data-target="24">0</span></p>
+    </div>
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+      <p class="text-sm text-zinc-500">Verified Students</p>
+      <p class="text-3xl font-extrabold mt-1"><span class="stat-count" data-target="1842">0</span></p>
+    </div>
+    <div onclick="navigateTo('tpoCrmPage')" class="rounded-3xl bg-gradient-to-br from-purple-700 to-purple-900 p-6 text-white shadow-xl cursor-pointer hover:scale-[1.02] transition">
+      <i class="fa-solid fa-handshake text-2xl mb-2 opacity-80"></i>
+      <h3 class="font-bold">Partner CRM</h3>
+      <p class="text-purple-100 text-xs mt-1">Manage MoUs →</p>
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2 rounded-3xl pe-card p-6 shadow-pe-card">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-xl font-bold">Upcoming Campus Drives</h2>
+        <button onclick="navigateTo('tpoDriveCalendarPage')" class="text-sm text-purple-700 dark:text-purple-400 font-semibold hover:underline">View Calendar</button>
+      </div>
+      <div id="upcomingDrives" class="space-y-3"></div>
+    </div>
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+      <h2 class="text-xl font-bold mb-4">Recent Activity</h2>
+      <div id="tpoActivityFeed" class="space-y-4 text-sm"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TPO CRM -->
+<div id="tpoCrmPage" class="page">
+  <button onclick="navigateTo('tpoDashboardPage')" class="mb-4 text-sm text-purple-700 dark:text-purple-400 hover:underline flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>
+  <h1 class="text-3xl font-bold mb-6">Corporate Partner CRM</h1>
+  <div class="rounded-3xl pe-card p-6 shadow-pe-card overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="text-left text-zinc-500 border-b border-zinc-200 dark:border-zinc-700">
+        <th class="pb-3 pr-4">Company</th><th class="pb-3 pr-4">Industry</th><th class="pb-3 pr-4">Contact</th><th class="pb-3 pr-4">Partnership Status</th><th class="pb-3">Last Interaction</th>
+      </tr></thead>
+      <tbody id="tpoCrmTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- TPO CALENDAR -->
+<div id="tpoDriveCalendarPage" class="page">
+  <button onclick="navigateTo('tpoDashboardPage')" class="mb-4 text-sm text-purple-700 dark:text-purple-400 hover:underline flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Dashboard</button>
+  <h1 class="text-3xl font-bold mb-6">Drive Calendar — May 2026</h1>
+  <div class="rounded-3xl pe-card p-6 shadow-pe-card">
+    <div class="grid grid-cols-7 gap-1 mb-2 text-center text-xs font-semibold text-zinc-500">
+      <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+    </div>
+    <div id="calendarGrid" class="grid grid-cols-7 gap-1"></div>
+    <div class="flex flex-wrap gap-4 mt-6 text-xs">
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-600"></span> On-campus drive</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-zinc-500"></span> Virtual interview</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-purple-400"></span> Pre-placement talk</span>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT GATEWAY -->
+<div id="studentGatewayPage" class="page">
+  <div class="rounded-3xl bg-gradient-to-r from-zinc-500 via-purple-700 to-purple-900 p-8 mb-8 text-white shadow-pe-glow relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+    <div class="relative">
+    <h1 class="text-3xl font-bold">Welcome back, Student!</h1>
+    <p class="text-purple-100 mt-2 max-w-xl">Your personalized gateway to exclusive campus opportunities at IIT Delhi.</p>
+    </div>
+  </div>
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-2">
+      <h2 class="text-xl font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-purple-600"></i> Exclusive Campus Jobs</h2>
+      <div id="studentJobsList" class="grid gap-4"></div>
+    </div>
+    <aside class="rounded-3xl pe-card p-6 shadow-pe-card h-fit">
+      <h3 class="font-bold mb-4 flex items-center gap-2"><i class="fa-solid fa-wand-magic-sparkles text-purple-500"></i> Penny AI Tools</h3>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-4">AI-powered career assistance at your fingertips.</p>
+      <button onclick="navigateTo('skillWebPage')" class="w-full px-5 py-3 rounded-full font-semibold text-white pe-btn shadow-pe-glow hover:scale-105 active:scale-95 transition mb-3"><i class="fa-solid fa-circle-nodes mr-2"></i>My Skill Web</button>
+      <button onclick="triggerResumeReview()" class="w-full px-5 py-3 rounded-full font-semibold border-2 border-purple-600 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition mb-3">Review My Resume</button>
+      <div id="resumeReviewOutput" class="hidden mt-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/80 text-sm border border-zinc-200 dark:border-zinc-700"></div>
+    </aside>
+  </div>
+</div>
+
+<!-- SKILL WEB CANVAS (Student build / Recruiter view) -->
+<div id="skillWebPage" class="page">
+  <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+    <div>
+      <button id="skillWebBackBtn" onclick="goToDashboard()" class="text-sm text-purple-700 dark:text-purple-400 hover:underline mb-2 flex items-center gap-1"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <h1 class="text-3xl font-bold flex items-center gap-2"><i class="fa-solid fa-circle-nodes text-purple-600"></i> <span id="skillWebTitle">My Skill Web</span></h1>
+      <p id="skillWebSubtitle" class="text-zinc-600 dark:text-zinc-400 text-sm mt-1">Map your skills, connect related abilities, and track your growth pattern.</p>
+    </div>
+    <div id="skillWebGrowthBadge" class="pe-card px-5 py-3 rounded-2xl shadow-pe-card text-center min-w-[140px]">
+      <p class="text-[10px] font-bold uppercase tracking-wider text-zinc-500">Growth Tier</p>
+      <p id="skillWebTier" class="text-lg font-extrabold text-purple-700 dark:text-purple-400">—</p>
+      <p id="skillWebScore" class="text-xs text-zinc-500 mt-0.5">Score: —</p>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-4 gap-6">
+    <!-- Controls (student only) -->
+    <aside id="skillWebControls" class="lg:col-span-1 space-y-4">
+      <div class="rounded-3xl pe-card p-5 shadow-pe-card">
+        <h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-plus text-purple-600"></i> Add Skill</h3>
+        <input id="newSkillInput" type="text" placeholder="e.g. React, Python..." list="skillSuggestions" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm mb-2 outline-none focus:border-purple-500"/>
+        <datalist id="skillSuggestions"></datalist>
+        <select id="newSkillLevel" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm mb-3">
+          <option value="1">Beginner</option>
+          <option value="2" selected>Intermediate</option>
+          <option value="3">Advanced</option>
+          <option value="4">Expert</option>
+        </select>
+        <button onclick="addSkillNode()" class="w-full pe-btn py-2 rounded-full text-sm font-semibold text-white shadow-pe-glow">Add to Web</button>
+      </div>
+      <div class="rounded-3xl pe-card p-5 shadow-pe-card">
+        <h3 class="font-bold mb-3 flex items-center gap-2"><i class="fa-solid fa-link text-purple-600"></i> Connect Skills</h3>
+        <p class="text-xs text-zinc-500 mb-3">Link related skills to show how your expertise grows together.</p>
+        <select id="edgeRelation" class="w-full px-3 py-2 rounded-xl bg-zinc-50 dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 text-sm mb-3">
+          <option value="builds-on">Builds On</option>
+          <option value="related-to">Related To</option>
+          <option value="specializes-in">Specializes In</option>
+        </select>
+        <button id="connectModeBtn" onclick="toggleConnectMode()" class="w-full py-2 rounded-full text-sm font-semibold border-2 border-purple-600 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition">Start Connecting</button>
+        <p id="connectHint" class="text-xs text-zinc-400 mt-2 hidden">Click two skill nodes to link them.</p>
+      </div>
+      <div class="rounded-3xl pe-card p-5 shadow-pe-card">
+        <h3 class="font-bold mb-3 text-sm">Growth Pattern</h3>
+        <div id="skillWebStats" class="space-y-2 text-sm"></div>
+      </div>
+    </aside>
+
+    <!-- Canvas -->
+    <div class="lg:col-span-3">
+      <div id="skillWebWrapper" class="rounded-3xl pe-card shadow-pe-card overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-zinc-200/70 dark:border-zinc-700/60 bg-zinc-50/80 dark:bg-zinc-800/40">
+          <span class="text-xs font-semibold text-zinc-500"><i class="fa-solid fa-diagram-project mr-1"></i> Interactive Skill Network</span>
+          <span id="skillWebNodeCount" class="text-xs font-bold text-purple-700 dark:text-purple-400">0 skills · 0 connections</span>
+        </div>
+        <div id="skillWebCanvas" class="skill-web-canvas" style="height:480px">
+          <svg id="skillWebSvg" class="skill-web-svg"></svg>
+          <div id="skillWebNodes"></div>
+          <div id="skillWebEmpty" class="absolute inset-0 flex flex-col items-center justify-center text-zinc-400 pointer-events-none">
+            <i class="fa-solid fa-circle-nodes text-4xl mb-3 opacity-30"></i>
+            <p class="text-sm">Add skills to start building your web</p>
+          </div>
+        </div>
+      </div>
+      <div id="skillWebLegend" class="flex flex-wrap gap-4 mt-4 text-xs text-zinc-500">
+        <span><span class="inline-block w-8 h-0.5 bg-purple-500 align-middle mr-1"></span> Skill connection</span>
+        <span><i class="fa-solid fa-circle text-purple-400 text-[6px] mr-1"></i> Node size = proficiency level</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRIVACY -->
+<div id="privacySettingsPage" class="page">
+  <h1 class="text-3xl font-bold mb-2">Privacy Center</h1>
+  <p class="text-zinc-600 dark:text-zinc-400 mb-8">Control how your profile appears to recruiters.</p>
+  <div class="rounded-3xl pe-card p-8 shadow-pe-card max-w-xl">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <h3 class="font-bold text-lg">Confidential Mode</h3>
+        <p class="text-sm text-zinc-600 dark:text-zinc-400 mt-1">Hide your profile from employers outside your university network.</p>
+      </div>
+      <label class="toggle-switch relative inline-block w-12 h-7 shrink-0 cursor-pointer">
+        <input type="checkbox" id="confidentialToggle" onchange="toggleConfidential()" class="sr-only"/>
+        <span class="slider absolute inset-0 rounded-full bg-zinc-300 dark:bg-zinc-600 transition before:absolute before:content-[''] before:h-5 before:w-5 before:left-1 before:bottom-1 before:bg-white before:rounded-full before:transition before:shadow"></span>
+      </label>
+    </div>
+    <p id="confidentialStatus" class="mt-4 text-sm text-zinc-500"></p>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="aboutPage" class="page">
+  <h1 class="text-3xl font-bold mb-8">About Penny Earned</h1>
+  <div class="grid md:grid-cols-2 gap-6 mb-10">
+    <div class="rounded-3xl pe-card p-8 shadow-pe-card">
+      <h2 class="text-xl font-bold text-purple-700 dark:text-purple-400 mb-3">Vision</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">To democratize campus recruitment by building the world's most trusted bridge between academic talent and industry opportunity — where every student earns their penny of worth.</p>
+    </div>
+    <div class="rounded-3xl pe-card p-8 shadow-pe-card">
+      <h2 class="text-xl font-bold text-purple-700 dark:text-purple-400 mb-3">Mission</h2>
+      <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed">Empower universities, students, and employers with intelligent tools, verified pipelines, and AI-assisted hiring — making placement transparent, efficient, and equitable for all.</p>
+    </div>
+  </div>
+  <h2 class="text-2xl font-bold mb-6">Leadership & Board</h2>
+  <div class="rounded-3xl bg-gradient-to-br from-zinc-700 to-zinc-900 dark:from-zinc-800 dark:to-zinc-950 p-8 mb-6 text-white shadow-xl border border-zinc-700/50">
+    <div class="flex items-center gap-4 mb-3">
+      <span class="w-14 h-14 rounded-2xl pe-logo flex items-center justify-center font-extrabold text-xl">GGC</span>
+      <div>
+        <h3 class="text-2xl font-bold">GGC</h3>
+        <p class="text-purple-300/90 text-sm font-medium">The Driving Force & Parent Organization</p>
+      </div>
+    </div>
+    <p class="text-zinc-300 leading-relaxed max-w-3xl">GGC (Gada Global Corporation) is the parent organization powering Penny Earned — providing strategic vision, capital, and operational excellence to transform how India hires from its campuses.</p>
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="rounded-3xl pe-card p-8 shadow-pe-card">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br pe-logo flex items-center justify-center text-white text-2xl font-bold mb-4">JG</div>
+      <h3 class="text-xl font-bold">Jeet Gada</h3>
+      <p class="text-purple-700 dark:text-purple-400 font-semibold text-sm mb-3">Founder & Chairman</p>
+      <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">Visionary entrepreneur building the future of campus recruitment technology across India and beyond.</p>
+    </div>
+    <div class="rounded-3xl pe-card p-8 shadow-pe-card">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-700 to-purple-900 flex items-center justify-center text-white text-2xl font-bold mb-4">KG</div>
+      <h3 class="text-xl font-bold">Ketan Gada</h3>
+      <p class="text-purple-700 dark:text-purple-400 font-semibold text-sm mb-3">Managing Director</p>
+      <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">Operational leader driving partnerships, growth, and day-to-day excellence across the Penny Earned ecosystem.</p>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<footer class="border-t border-zinc-200/60 dark:border-zinc-800/60 py-8 mt-8">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-zinc-500">
+    <p>&copy; 2026 Penny Earned · A GGC Venture</p>
+    <div class="flex gap-4">
+      <button onclick="navigateTo('aboutPage')" class="hover:text-purple-600 transition">About</button>
+      <button onclick="navigateTo('privacySettingsPage')" class="hover:text-purple-600 transition">Privacy</button>
+    </div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-sm">
+  <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-700 p-8 shadow-2xl relative">
+    <button onclick="closeLoginModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800"><i class="fa-solid fa-xmark"></i></button>
+    <h2 class="text-2xl font-bold mb-2">Welcome to Penny Earned</h2>
+    <p class="text-zinc-600 dark:text-zinc-400 text-sm mb-8">Select a role to explore the platform</p>
+    <div class="space-y-4">
+      <button onclick="loginAs('student')" class="w-full flex items-center gap-4 p-5 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 hover:border-purple-500 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition group">
+        <span class="w-12 h-12 rounded-xl bg-zinc-100 dark:bg-zinc-800/60 flex items-center justify-center text-purple-700"><i class="fa-solid fa-user-graduate text-xl"></i></span>
+        <div class="text-left"><p class="font-bold">Student</p><p class="text-xs text-zinc-500">Browse campus jobs & AI tools</p></div>
+      </button>
+      <button onclick="loginAs('employer')" class="w-full flex items-center gap-4 p-5 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 hover:border-purple-500 hover:bg-zinc-100 dark:hover:bg-zinc-800/50 transition">
+        <span class="w-12 h-12 rounded-xl bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-zinc-700 dark:text-zinc-300"><i class="fa-solid fa-building text-xl"></i></span>
+        <div class="text-left"><p class="font-bold">Employer</p><p class="text-xs text-zinc-500">Post jobs & manage ATS pipeline</p></div>
+      </button>
+      <button onclick="loginAs('tpo')" class="w-full flex items-center gap-4 p-5 rounded-2xl border-2 border-zinc-200 dark:border-zinc-700 hover:border-purple-500 hover:bg-purple-50/50 dark:hover:bg-purple-900/20 transition">
+        <span class="w-12 h-12 rounded-xl bg-zinc-200 dark:bg-zinc-700 flex items-center justify-center text-purple-700"><i class="fa-solid fa-landmark text-xl"></i></span>
+        <div class="text-left"><p class="font-bold">TPO</p><p class="text-xs text-zinc-500">University placement control center</p></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- CANDIDATE MODAL -->
+<!-- Recruiter: view candidate skill web -->
+<div id="recruiterSkillWebModal" class="fixed inset-0 z-[110] hidden items-center justify-center p-4 bg-zinc-900/70 backdrop-blur-sm">
+  <div class="w-full max-w-4xl rounded-3xl bg-white dark:bg-zinc-900 border p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+    <button onclick="closeRecruiterSkillWebModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800"><i class="fa-solid fa-xmark"></i></button>
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pr-10">
+      <div>
+        <h2 id="recruiterSkillWebName" class="text-xl font-bold">Candidate Skill Web</h2>
+        <p class="text-sm text-zinc-500">Recruiter view — read-only skill growth pattern</p>
+      </div>
+      <div class="pe-card px-4 py-2 rounded-xl text-center">
+        <p class="text-[10px] font-bold uppercase text-zinc-500">Growth Tier</p>
+        <p id="recruiterSkillWebTier" class="font-bold text-purple-700">—</p>
+      </div>
+    </div>
+    <div id="recruiterSkillWebCanvas" class="skill-web-canvas rounded-2xl" style="height:400px">
+      <svg id="recruiterSkillWebSvg" class="skill-web-svg"></svg>
+      <div id="recruiterSkillWebNodes"></div>
+    </div>
+    <div id="recruiterSkillWebStats" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 text-center text-sm"></div>
+  </div>
+</div>
+
+<div id="candidateModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-zinc-900/60 backdrop-blur-sm">
+  <div class="w-full max-w-md rounded-3xl bg-white dark:bg-zinc-900 border p-8 shadow-2xl relative">
+    <button onclick="closeCandidateModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full flex items-center justify-center hover:bg-zinc-100 dark:hover:bg-zinc-800"><i class="fa-solid fa-xmark"></i></button>
+    <div id="candidateModalContent"></div>
+    <div class="flex flex-col gap-3 mt-6">
+      <button onclick="openRecruiterSkillWeb(appState.selectedCandidateId)" class="w-full px-5 py-3 rounded-full font-semibold border-2 border-purple-600 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition"><i class="fa-solid fa-circle-nodes mr-2"></i>View Skill Web</button>
+      <button onclick="triggerCandidateSummary()" class="w-full pe-btn px-5 py-3 rounded-full font-semibold text-white shadow-pe-glow hover:scale-105 transition"><i class="fa-solid fa-robot mr-2"></i>Summarize Profile</button>
+      <button onclick="triggerInterviewQuestions()" class="w-full px-5 py-3 rounded-full font-semibold border-2 border-zinc-300 dark:border-zinc-600 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition"><i class="fa-solid fa-comments mr-2"></i>Generate Questions</button>
+    </div>
+    <div id="candidateAiOutput" class="hidden mt-4 p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/80 text-sm border"></div>
+  </div>
+</div>
+
+
+<script>
+/* ============================================================
+   PENNY EARNED — Global State & Mock Data
+   ============================================================ */
+const appState = {
+  currentUserType: 'guest',
+  currentUniversityId: 'iit-delhi',
+  searchQuery: '',
+  activeFilters: { jobTypes: [], experience: [], skills: [] },
+  selectedJobId: null,
+  selectedCandidateId: null,
+  confidentialMode: false,
+  skillsList: ['React', 'Python', 'UI/UX', 'SEO', 'Marketing', 'HR', 'Node.js', 'Data Science', 'Java', 'Figma'],
+  universities: [
+    { id: 'iit-delhi', name: 'IIT Delhi', location: 'New Delhi' },
+    { id: 'nid', name: 'NID', location: 'Ahmedabad' }
+  ],
+  companies: [
+    { id: 'google', name: 'Google', industry: 'Technology', contact: 'campus-in@google.com', mouStatus: 'Active MoU', lastInteraction: 'May 18, 2026' },
+    { id: 'stripe', name: 'Stripe', industry: 'Fintech', contact: 'university@stripe.com', mouStatus: 'Active MoU', lastInteraction: 'May 15, 2026' },
+    { id: 'figma', name: 'Figma', industry: 'Design', contact: 'edu@figma.com', mouStatus: 'Pending', lastInteraction: 'May 10, 2026' },
+    { id: 'microsoft', name: 'Microsoft', industry: 'Technology', contact: 'campus@microsoft.com', mouStatus: 'Active MoU', lastInteraction: 'May 12, 2026' }
+  ],
+  jobs: [
+    { id: 1, title: 'Software Engineer Intern', companyName: 'Google', location: 'Bangalore', activelyHiring: true, type: 'Internship', experience: '0-1 years', salary: '₹80,000/mo', postedDate: 'May 1, 2026', description: 'Join Google\'s campus engineering program. Work on scalable systems with mentorship from senior engineers.', targetedUniversityIds: ['iit-delhi', 'nid'], logoUrl: '', tags: ['Python', 'React', 'Data Science'], applicantCount: 142 },
+    { id: 2, title: 'Product Design Fellow', companyName: 'Figma', location: 'Remote', activelyHiring: true, type: 'Internship', experience: '0-1 years', salary: '₹65,000/mo', postedDate: 'May 5, 2026', description: 'Design delightful product experiences. Collaborate with PMs and engineers on campus design systems.', targetedUniversityIds: ['nid'], logoUrl: '', tags: ['UI/UX', 'Figma'], applicantCount: 67 },
+    { id: 3, title: 'Full Stack Developer', companyName: 'Stripe', location: 'Mumbai', activelyHiring: true, type: 'Full-time', experience: '1-3 years', salary: '₹18-24 LPA', postedDate: 'Apr 28, 2026', description: 'Build payment infrastructure used by millions. Strong CS fundamentals required.', targetedUniversityIds: ['iit-delhi'], logoUrl: '', tags: ['React', 'Node.js', 'Python'], applicantCount: 89 },
+    { id: 4, title: 'Cloud Solutions Associate', companyName: 'Microsoft', location: 'Hyderabad', activelyHiring: false, type: 'Full-time', experience: '1-3 years', salary: '₹16-22 LPA', postedDate: 'Apr 20, 2026', description: 'Help enterprises migrate to Azure. Certification preferred.', targetedUniversityIds: ['iit-delhi', 'nid'], logoUrl: '', tags: ['Java', 'Data Science'], applicantCount: 56 },
+    { id: 5, title: 'Digital Marketing Analyst', companyName: 'Google', location: 'Gurgaon', activelyHiring: true, type: 'Full-time', experience: '0-1 years', salary: '₹10-14 LPA', postedDate: 'May 8, 2026', description: 'Drive growth campaigns for Google Ads campus initiatives.', targetedUniversityIds: ['iit-delhi'], logoUrl: '', tags: ['SEO', 'Marketing'], applicantCount: 34 },
+    { id: 6, title: 'HR Business Partner', companyName: 'Microsoft', location: 'Noida', activelyHiring: true, type: 'Full-time', experience: '3-5 years', salary: '₹14-18 LPA', postedDate: 'May 3, 2026', description: 'Partner with hiring managers on campus talent strategy.', targetedUniversityIds: ['iit-delhi'], logoUrl: '', tags: ['HR'], applicantCount: 21 }
+  ],
+  applicants: [
+    { id: 'c1', name: 'Arjun Mehta', jobId: 1, status: 'New', skills: ['Python', 'React'] },
+    { id: 'c2', name: 'Priya Sharma', jobId: 1, status: 'Screening', skills: ['Python', 'Data Science'] },
+    { id: 'c3', name: 'Rohan Das', jobId: 1, status: 'Interview', skills: ['React', 'Node.js'] },
+    { id: 'c4', name: 'Sneha Patel', jobId: 1, status: 'Offer', skills: ['Python', 'Java'] },
+    { id: 'c5', name: 'Vikram Singh', jobId: 1, status: 'Hired', skills: ['React', 'Python', 'Data Science'] },
+    { id: 'c6', name: 'Ananya Iyer', jobId: 3, status: 'New', skills: ['React', 'Node.js'] },
+    { id: 'c7', name: 'Karthik Nair', jobId: 3, status: 'Screening', skills: ['Python', 'React'] },
+    { id: 'c8', name: 'Meera Joshi', jobId: 3, status: 'Interview', skills: ['Node.js', 'Java'] }
+  ],
+  calendarEvents: [
+    { day: 5, type: 'violet', label: 'Google On-Campus' },
+    { day: 12, type: 'emerald', label: 'Stripe Virtual' },
+    { day: 18, type: 'amber', label: 'Microsoft PPT' },
+    { day: 22, type: 'violet', label: 'Figma Design Drive' },
+    { day: 28, type: 'emerald', label: 'Final Interviews' }
+  ],
+  tpoActivity: [
+    { icon: 'fa-check-circle', color: 'text-purple-600', text: 'MoU signed with Stripe', time: '2h ago' },
+    { icon: 'fa-user-plus', color: 'text-purple-600', text: '48 students verified for Google drive', time: '5h ago' },
+    { icon: 'fa-calendar', color: 'text-purple-500', text: 'Microsoft PPT scheduled May 18', time: '1d ago' },
+    { icon: 'fa-building', color: 'text-purple-500', text: 'Figma partnership pending review', time: '2d ago' }
+  ],
+  upcomingDrives: [
+    { company: 'Google', date: 'May 5, 2026', type: 'On-Campus', slots: 120 },
+    { company: 'Stripe', date: 'May 12, 2026', type: 'Virtual', slots: 80 },
+    { company: 'Microsoft', date: 'May 18, 2026', type: 'Pre-Placement Talk', slots: 200 },
+    { company: 'Figma', date: 'May 22, 2026', type: 'Design Drive', slots: 40 }
+  ],
+  trendingGenres: [
+    { id: 'software', genre: 'Software Engineering', icon: 'fa-code', gradient: 'from-zinc-400 via-purple-600 to-purple-800', growth: '+24%', openRoles: 342, skills: ['React', 'Python', 'Node.js', 'Java'] },
+    { id: 'design', genre: 'Product Design', icon: 'fa-palette', gradient: 'from-zinc-300 via-purple-500 to-purple-700', growth: '+18%', openRoles: 128, skills: ['UI/UX', 'Figma'] },
+    { id: 'data', genre: 'Data Science & AI', icon: 'fa-brain', gradient: 'from-zinc-400 via-purple-700 to-purple-900', growth: '+31%', openRoles: 215, skills: ['Python', 'Data Science', 'Java'] },
+    { id: 'marketing', genre: 'Digital Marketing', icon: 'fa-bullhorn', gradient: 'from-zinc-300 via-purple-500 to-zinc-500', growth: '+15%', openRoles: 96, skills: ['SEO', 'Marketing'] },
+    { id: 'hr', genre: 'HR & Talent', icon: 'fa-people-group', gradient: 'from-zinc-400 to-purple-600', growth: '+12%', openRoles: 74, skills: ['HR'] },
+    { id: 'fintech', genre: 'Fintech & Payments', icon: 'fa-coins', gradient: 'from-zinc-300 via-purple-600 to-purple-800', growth: '+27%', openRoles: 189, skills: ['React', 'Node.js', 'Python'] }
+  ],
+  /* Raw headline feed — fetchTechHeadlines() filters to today and caps at 3 */
+  headlineFeed: [
+    { summary: 'OpenAI released a next-gen reasoning model that runs 40% faster, giving enterprises a cheaper path to deploy advanced AI at scale.', source: 'TechCrunch', sourceUrl: 'https://techcrunch.com/category/artificial-intelligence/', publishedDate: '', category: 'AI', priority: 1 },
+    { summary: 'India cleared Tata-PSMC\'s semiconductor fab for Phase 2, a major step toward domestic chip production and thousands of new engineering roles.', source: 'Economic Times', sourceUrl: 'https://economictimes.indiatimes.com/tech', publishedDate: '', category: 'Semiconductors', priority: 2 },
+    { summary: 'Google DeepMind open-sourced Gemma 3, a lightweight LLM students and researchers can run on-device without cloud costs.', source: 'The Verge', sourceUrl: 'https://www.theverge.com/ai-artificial-intelligence', publishedDate: '', category: 'Open Source', priority: 3 },
+    { summary: 'Stripe rolled out campus payment APIs with instant UPI settlement, making it easier for universities to launch digital marketplaces.', source: 'Finextra', sourceUrl: 'https://www.finextra.com/', publishedDate: '', category: 'Fintech', priority: 4 },
+    { summary: 'Microsoft Copilot Studio now supports multi-agent orchestration, letting HR teams automate screening and onboarding workflows end-to-end.', source: 'Wired', sourceUrl: 'https://www.wired.com/tag/artificial-intelligence/', publishedDate: '', category: 'Enterprise AI', priority: 5 },
+    { summary: 'NVIDIA began shipping Blackwell Ultra GPUs to APAC hyperscale data centers, accelerating AI training capacity across the region.', source: 'Reuters', sourceUrl: 'https://www.reuters.com/technology/', publishedDate: '', category: 'Hardware', priority: 6 }
+  ],
+  todaysHeadlines: [],
+  headlinesLastFetched: null,
+  /* Skill Web — per-student skill networks (student-demo = logged-in student) */
+  currentStudentId: 'student-demo',
+  skillWebViewId: 'student-demo',
+  skillWebReadOnly: false,
+  connectMode: false,
+  connectSourceId: null,
+  skillWebs: {}
+};
+
+const KANBAN_COLUMNS = ['New', 'Screening', 'Interview', 'Offer', 'Hired'];
+const JOB_TYPES = ['Internship', 'Full-time', 'Contract'];
+const EXPERIENCE_LEVELS = ['0-1 years', '1-3 years', '3-5 years'];
+
+/* ============================================================
+   Dark Mode — system preference + localStorage
+   ============================================================ */
+function initDarkMode() {
+  const stored = localStorage.getItem('pe-dark-mode');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const isDark = stored === null ? prefersDark : stored === 'true';
+  document.documentElement.classList.toggle('dark', isDark);
+}
+function toggleDarkMode() {
+  const isDark = !document.documentElement.classList.contains('dark');
+  document.documentElement.classList.toggle('dark', isDark);
+  localStorage.setItem('pe-dark-mode', isDark);
+}
+initDarkMode();
+
+/* ============================================================
+   SPA Routing
+   ============================================================ */
+window.navigateTo = function(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById(pageId);
+  if (page) page.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (pageId === 'searchResults') renderSearchResults();
+  if (pageId === 'employerDashboardPage') { renderEmployerDashboard(); animateStats(); }
+  if (pageId === 'atsTrackingPage') renderKanban();
+  if (pageId === 'tpoDashboardPage') { renderTpoDashboard(); animateStats(); }
+  if (pageId === 'tpoCrmPage') renderTpoCrm();
+  if (pageId === 'tpoDriveCalendarPage') renderCalendar();
+  if (pageId === 'studentGatewayPage') renderStudentGateway();
+  if (pageId === 'skillWebPage') initSkillWebPage();
+  if (pageId === 'home') { renderHeadlinesSection(); renderTrendingSection(); renderFeaturedJobs(); }
+};
+
+/* ============================================================
+   Login & Role Management
+   ============================================================ */
+function openLoginModal() {
+  document.getElementById('loginModal').classList.remove('hidden');
+  document.getElementById('loginModal').classList.add('flex');
+}
+function closeLoginModal() {
+  document.getElementById('loginModal').classList.add('hidden');
+  document.getElementById('loginModal').classList.remove('flex');
+}
+function loginAs(role) {
+  appState.currentUserType = role;
+  closeLoginModal();
+  document.getElementById('guestControls').classList.add('hidden');
+  document.getElementById('loggedInControls').classList.remove('hidden');
+  document.getElementById('loggedInControls').classList.add('flex');
+  const icons = { student: 'S', employer: 'E', tpo: 'T' };
+  document.getElementById('profileBtn').textContent = icons[role];
+  updateNavForRole();
+  const routes = { student: 'studentGatewayPage', employer: 'employerDashboardPage', tpo: 'tpoDashboardPage' };
+  navigateTo(routes[role]);
+}
+function updateNavForRole() {
+  const nav = document.getElementById('skillWebNav');
+  if (nav) nav.classList.toggle('hidden', appState.currentUserType !== 'student');
+}
+function goToDashboard() {
+  const routes = { student: 'studentGatewayPage', employer: 'employerDashboardPage', tpo: 'tpoDashboardPage', guest: 'home' };
+  navigateTo(routes[appState.currentUserType] || 'home');
+}
+
+/* ============================================================
+   Job Card Renderer (shared)
+   ============================================================ */
+function renderJobCard(job, compact) {
+  const hiringBadge = job.activelyHiring
+    ? '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">Actively Hiring</span>'
+    : '<span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-500">Closed</span>';
+  const tags = job.tags.map(t => `<span class="px-2 py-0.5 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-purple-300">${t}</span>`).join('');
+  return `
+    <div class="rounded-3xl pe-card p-6 shadow-pe-card hover:shadow-pe-glow transition cursor-pointer" onclick="viewJob(${job.id})">
+      <div class="flex justify-between items-start mb-3">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-xl bg-gradient-to-br from-zinc-400 via-purple-600 to-purple-800 flex items-center justify-center text-white font-bold text-sm">${job.companyName[0]}</span>
+          <div><h3 class="font-bold">${job.title}</h3><p class="text-sm text-zinc-500">${job.companyName}</p></div>
+        </div>
+        ${hiringBadge}
+      </div>
+      <p class="text-sm text-zinc-600 dark:text-zinc-400 mb-3"><i class="fa-solid fa-location-dot mr-1"></i>${job.location} · ${job.type} · ${job.experience}</p>
+      <p class="font-semibold text-purple-700 dark:text-purple-400 mb-3">${job.salary}</p>
+      <div class="flex flex-wrap gap-1.5">${tags}</div>
+      ${compact ? '' : `<button onclick="event.stopPropagation(); viewJob(${job.id})" class="mt-4 pe-btn px-5 py-2 rounded-full text-sm font-semibold text-white shadow-pe-glow hover:scale-105 transition">View Details</button>`}
+    </div>`;
+}
+
+/* ============================================================
+   Today's Headlines — Simulated fetch (max 3 per day)
+   ============================================================ */
+function getTodayDateString() {
+  return new Date().toISOString().split('T')[0];
+}
+
+function formatHeadlineDate(dateStr) {
+  return new Date(dateStr + 'T12:00:00').toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+/** Simulates an API fetch; returns up to 3 headlines published today, ranked by priority */
+function fetchTechHeadlines() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const today = getTodayDateString();
+      const feed = appState.headlineFeed.map(h => ({ ...h, publishedDate: today }));
+      const headlines = feed
+        .filter(h => h.publishedDate === today)
+        .sort((a, b) => a.priority - b.priority)
+        .slice(0, 3);
+      appState.todaysHeadlines = headlines;
+      appState.headlinesLastFetched = new Date().toISOString();
+      resolve(headlines);
+    }, 1200);
+  });
+}
+
+function renderHeadlinesList(headlines) {
+  const list = document.getElementById('headlinesList');
+  const loading = document.getElementById('headlinesLoading');
+  const dateEl = document.getElementById('headlinesDate');
+  if (!list || !loading) return;
+
+  if (dateEl) dateEl.textContent = formatHeadlineDate(getTodayDateString());
+
+  if (!headlines.length) {
+    loading.classList.remove('hidden');
+    loading.innerHTML = '<span class="text-sm text-zinc-500">No headlines available for today.</span>';
+    list.classList.add('hidden');
+    return;
+  }
+
+  loading.classList.add('hidden');
+  list.classList.remove('hidden');
+  list.innerHTML = headlines.map((h, i) => `
+    <article class="group rounded-2xl border border-zinc-200/70 dark:border-zinc-700/60 bg-zinc-50/90 dark:bg-zinc-800/50 p-4 hover:border-purple-400 dark:hover:border-purple-600 hover:shadow-md hover:shadow-pe-glow transition-all flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-zinc-100 dark:bg-zinc-800/60 text-zinc-700 dark:text-purple-300">${h.category}</span>
+        <span class="text-[10px] font-semibold text-zinc-400">#${i + 1}</span>
+      </div>
+      <p class="text-sm leading-relaxed text-zinc-700 dark:text-zinc-300 flex-1 mb-4">${h.summary}</p>
+      <a href="${h.sourceUrl}" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1.5 text-xs font-semibold text-purple-700 dark:text-purple-400 hover:underline mt-auto">
+        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${h.source}
+      </a>
+    </article>`).join('');
+}
+
+async function renderHeadlinesSection() {
+  const loading = document.getElementById('headlinesLoading');
+  const list = document.getElementById('headlinesList');
+  const today = getTodayDateString();
+  const dateEl = document.getElementById('headlinesDate');
+  if (dateEl) dateEl.textContent = formatHeadlineDate(today);
+
+  if (appState.todaysHeadlines.length && appState.headlinesLastFetched?.startsWith(today)) {
+    renderHeadlinesList(appState.todaysHeadlines);
+    return;
+  }
+
+  if (loading) {
+    loading.classList.remove('hidden');
+    loading.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin text-purple-600"></i><span class="text-sm">Fetching today\'s top headlines...</span>';
+  }
+  if (list) list.classList.add('hidden');
+
+  const headlines = await fetchTechHeadlines();
+  renderHeadlinesList(headlines);
+}
+
+async function refreshHeadlines() {
+  const icon = document.getElementById('headlinesRefreshIcon');
+  if (icon) icon.classList.add('fa-spin');
+  appState.todaysHeadlines = [];
+  appState.headlinesLastFetched = null;
+  await renderHeadlinesSection();
+  if (icon) icon.classList.remove('fa-spin');
+}
+
+/* ============================================================
+   What's Trending — Genre Widgets
+   ============================================================ */
+function renderTrendingSection() {
+  const container = document.getElementById('trendingWidgets');
+  if (!container) return;
+  container.innerHTML = appState.trendingGenres.map(g => `
+    <div class="trending-widget snap-start shrink-0 w-64 sm:w-72 rounded-2xl pe-card p-5 shadow-pe-card hover:shadow-pe-glow transition-all duration-300 cursor-pointer"
+         onclick="searchByTrending('${g.id}')">
+      <div class="flex items-start justify-between mb-4">
+        <span class="w-11 h-11 rounded-xl bg-gradient-to-br ${g.gradient} flex items-center justify-center text-white shadow-md">
+          <i class="fa-solid ${g.icon}"></i>
+        </span>
+        <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">${g.growth}</span>
+      </div>
+      <h3 class="font-bold text-base mb-1">${g.genre}</h3>
+      <p class="text-xs text-zinc-500 mb-3">${g.openRoles.toLocaleString()} open roles</p>
+      <p class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-2">Skills to land these jobs</p>
+      <div class="flex flex-wrap gap-1.5">
+        ${g.skills.map(s => `<span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-purple-300 border border-zinc-200 dark:border-zinc-700/50">${s}</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+/** Navigate to search with trending genre skills pre-applied as filters */
+function searchByTrending(genreId) {
+  const genre = appState.trendingGenres.find(g => g.id === genreId);
+  if (!genre) return;
+  appState.searchQuery = '';
+  appState.activeFilters = { jobTypes: [], experience: [], skills: [...genre.skills] };
+  document.querySelectorAll('#filterJobType input, #filterExperience input, #filterSkills input').forEach(cb => {
+    cb.checked = genre.skills.includes(cb.value);
+  });
+  const hero = document.getElementById('heroSearch');
+  if (hero) hero.value = '';
+  navigateTo('searchResults');
+}
+
+function renderFeaturedJobs() {
+  const featured = appState.jobs.filter(j => j.activelyHiring).slice(0, 3);
+  document.getElementById('featuredJobs').innerHTML = featured.map(j => renderJobCard(j, true)).join('');
+}
+
+/* ============================================================
+   Search & Filters
+   ============================================================ */
+function performSearch(query) {
+  appState.searchQuery = (query || '').trim().toLowerCase();
+  const hero = document.getElementById('heroSearch');
+  if (hero) hero.value = query || '';
+  navigateTo('searchResults');
+}
+function initFilters() {
+  document.getElementById('filterJobType').innerHTML = JOB_TYPES.map(t =>
+    `<label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="${t}" onchange="onFilterChange()" class="rounded accent-purple-700"/><span class="text-sm">${t}</span></label>`
+  ).join('');
+  document.getElementById('filterExperience').innerHTML = EXPERIENCE_LEVELS.map(e =>
+    `<label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="${e}" onchange="onFilterChange()" class="rounded accent-purple-700"/><span class="text-sm">${e}</span></label>`
+  ).join('');
+  document.getElementById('filterSkills').innerHTML = appState.skillsList.map(s =>
+    `<label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" value="${s}" onchange="onFilterChange()" class="rounded accent-purple-700"/><span class="text-sm">${s}</span></label>`
+  ).join('');
+}
+function getActiveCheckboxValues(containerId) {
+  return [...document.querySelectorAll(`#${containerId} input:checked`)].map(cb => cb.value);
+}
+function onFilterChange() {
+  appState.activeFilters.jobTypes = getActiveCheckboxValues('filterJobType');
+  appState.activeFilters.experience = getActiveCheckboxValues('filterExperience');
+  appState.activeFilters.skills = getActiveCheckboxValues('filterSkills');
+  renderSearchResults();
+}
+function clearFilters() {
+  document.querySelectorAll('#filterJobType input, #filterExperience input, #filterSkills input').forEach(cb => cb.checked = false);
+  appState.activeFilters = { jobTypes: [], experience: [], skills: [] };
+  renderSearchResults();
+}
+function getFilteredJobs() {
+  let results = [...appState.jobs];
+  if (appState.searchQuery) {
+    results = results.filter(j =>
+      j.title.toLowerCase().includes(appState.searchQuery) ||
+      j.companyName.toLowerCase().includes(appState.searchQuery) ||
+      j.tags.some(t => t.toLowerCase().includes(appState.searchQuery))
+    );
+  }
+  const f = appState.activeFilters;
+  if (f.jobTypes.length) results = results.filter(j => f.jobTypes.includes(j.type));
+  if (f.experience.length) results = results.filter(j => f.experience.includes(j.experience));
+  if (f.skills.length) results = results.filter(j => f.skills.some(s => j.tags.includes(s)));
+  return results;
+}
+function renderSearchResults() {
+  const results = getFilteredJobs();
+  document.getElementById('searchCount').textContent = `(${results.length})`;
+  const list = document.getElementById('searchResultsList');
+  list.innerHTML = results.length
+    ? results.map(j => renderJobCard(j)).join('')
+    : '<div class="col-span-full text-center py-16 text-zinc-500"><i class="fa-solid fa-search text-4xl mb-4 block opacity-30"></i>No jobs match your criteria.</div>';
+}
+
+/* ============================================================
+   Job Details
+   ============================================================ */
+function viewJob(id) {
+  appState.selectedJobId = id;
+  const job = appState.jobs.find(j => j.id === id);
+  if (!job) return;
+  const uniNames = job.targetedUniversityIds.map(uid => appState.universities.find(u => u.id === uid)?.name).filter(Boolean).join(', ');
+  document.getElementById('jobDetailsContent').innerHTML = `
+    <div class="flex flex-wrap gap-4 items-start mb-6">
+      <span class="w-16 h-16 rounded-2xl bg-gradient-to-br pe-logo flex items-center justify-center text-white text-2xl font-bold">${job.companyName[0]}</span>
+      <div class="flex-1">
+        <h1 class="text-3xl font-bold">${job.title}</h1>
+        <p class="text-lg text-zinc-600 dark:text-zinc-400">${job.companyName} · ${job.location}</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800/60 text-zinc-700 dark:text-purple-300">${job.type}</span>
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-zinc-100 dark:bg-zinc-800">${job.experience}</span>
+          ${job.activelyHiring ? '<span class="px-3 py-1 rounded-full text-xs font-semibold bg-purple-100 dark:bg-purple-900/40 text-purple-700">Actively Hiring</span>' : ''}
+        </div>
+      </div>
+      <p class="text-2xl font-bold text-purple-700 dark:text-purple-400">${job.salary}</p>
+    </div>
+    <p class="text-zinc-600 dark:text-zinc-400 leading-relaxed mb-6">${job.description}</p>
+    <p class="text-sm mb-4"><strong>Target Universities:</strong> ${uniNames || 'All'}</p>
+    <p class="text-sm text-zinc-500 mb-6">Posted: ${job.postedDate}</p>
+    <div class="flex flex-wrap gap-2 mb-8">${job.tags.map(t => `<span class="px-3 py-1 rounded-lg bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-purple-300 text-sm">${t}</span>`).join('')}</div>
+    <button onclick="applyToJob()" class="px-8 py-3 rounded-full font-semibold text-white pe-btn shadow-pe-glow hover:scale-105 active:scale-95 transition">Apply Now</button>`;
+  navigateTo('jobDetails');
+}
+function applyToJob() {
+  if (appState.currentUserType !== 'student') { openLoginModal(); return; }
+  alert('Application submitted successfully! (Mock)');
+}
+
+/* ============================================================
+   Employer Dashboard
+   ============================================================ */
+function renderEmployerDashboard() {
+  document.getElementById('employerJobsTable').innerHTML = appState.jobs.map(j => `
+    <tr class="border-b border-zinc-100 dark:border-zinc-800 hover:bg-zinc-50/50 dark:hover:bg-zinc-800/30">
+      <td class="py-4 pr-4 font-medium">${j.title}</td>
+      <td class="py-4 pr-4">${j.companyName}</td>
+      <td class="py-4 pr-4">${j.location}</td>
+      <td class="py-4 pr-4">${j.applicantCount || 0}</td>
+      <td class="py-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${j.activelyHiring ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700' : 'bg-zinc-100 text-zinc-500'}">${j.activelyHiring ? 'Active' : 'Paused'}</span></td>
+    </tr>`).join('');
+}
+
+/* ============================================================
+   ATS Kanban — Native Drag & Drop
+   ============================================================ */
+let draggedCandidateId = null;
+let isDragging = false;
+
+function renderKanban() {
+  const select = document.getElementById('atsJobFilter');
+  if (!select.options.length) {
+    select.innerHTML = appState.jobs.map(j => `<option value="${j.id}">${j.title} — ${j.companyName}</option>`).join('');
+  }
+  const jobId = parseInt(select.value) || appState.jobs[0].id;
+  const board = document.getElementById('kanbanBoard');
+  board.innerHTML = KANBAN_COLUMNS.map(status => {
+    const cards = appState.applicants.filter(a => a.jobId === jobId && a.status === status);
+    return `
+      <div class="kanban-col flex-shrink-0 w-64 rounded-2xl bg-white/60 dark:bg-zinc-900/40 border border-zinc-200/70 dark:border-zinc-700/60 p-4"
+           data-status="${status}"
+           ondragover="onDragOver(event)" ondragleave="onDragLeave(event)" ondrop="onDrop(event)">
+        <h3 class="font-bold text-sm mb-1 flex items-center justify-between">
+          ${status}
+          <span class="w-6 h-6 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-xs">${cards.length}</span>
+        </h3>
+        <div class="space-y-3 mt-3 min-h-[200px]">
+          ${cards.map(c => `
+            <div class="candidate-card rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 p-3 cursor-grab shadow-sm hover:shadow-md transition"
+                 draggable="true" data-id="${c.id}"
+                 ondragstart="onDragStart(event)" ondragend="onDragEnd(event)"
+                 onclick="if(!isDragging) openCandidateModal('${c.id}')">
+              <p class="font-semibold text-sm">${c.name}</p>
+              <div class="flex flex-wrap gap-1 mt-2">${c.skills.map(s => `<span class="px-1.5 py-0.5 rounded text-[10px] bg-zinc-50 dark:bg-zinc-800/50 text-purple-600">${s}</span>`).join('')}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+function onDragStart(e) {
+  isDragging = true;
+  draggedCandidateId = e.target.closest('[data-id]')?.dataset.id;
+  e.target.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onDragEnd(e) {
+  e.target.classList.remove('dragging');
+  setTimeout(() => { isDragging = false; }, 100);
+}
+function onDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drag-over');
+}
+function onDragLeave(e) { e.currentTarget.classList.remove('drag-over'); }
+function onDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drag-over');
+  const newStatus = e.currentTarget.dataset.status;
+  const candidate = appState.applicants.find(a => a.id === draggedCandidateId);
+  if (candidate) { candidate.status = newStatus; renderKanban(); }
+  draggedCandidateId = null;
+}
+
+/* ============================================================
+   Candidate Modal & AI Functions
+   ============================================================ */
+function openCandidateModal(id) {
+  appState.selectedCandidateId = id;
+  const c = appState.applicants.find(a => a.id === id);
+  document.getElementById('candidateModalContent').innerHTML = `
+    <h2 class="text-xl font-bold">${c.name}</h2>
+    <p class="text-sm text-zinc-500 mt-1">Status: <span class="font-semibold text-purple-700">${c.status}</span></p>
+    <div class="flex flex-wrap gap-2 mt-4">${c.skills.map(s => `<span class="px-2 py-1 rounded-lg text-xs bg-zinc-50 dark:bg-zinc-800/50 text-purple-700">${s}</span>`).join('')}</div>`;
+  document.getElementById('candidateAiOutput').classList.add('hidden');
+  document.getElementById('candidateModal').classList.remove('hidden');
+  document.getElementById('candidateModal').classList.add('flex');
+}
+function closeCandidateModal() {
+  document.getElementById('candidateModal').classList.add('hidden');
+  document.getElementById('candidateModal').classList.remove('flex');
+}
+
+function getResumeReview() {
+  return new Promise(resolve => {
+    setTimeout(() => resolve(`
+      <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2"><i class="fa-solid fa-sparkles mr-1"></i> AI Resume Review</h4>
+      <ul class="space-y-2 text-zinc-600 dark:text-zinc-400">
+        <li><strong class="text-emerald-600">Strength:</strong> Strong project portfolio with measurable impact metrics.</li>
+        <li><strong class="text-amber-600">Improve:</strong> Add quantified results to your internship bullet points.</li>
+        <li><strong class="text-purple-700">Tip:</strong> Tailor keywords for "React" and "Python" — top matches in your target roles.</li>
+        <li><strong>Score:</strong> 82/100 — Above average for campus placements.</li>
+      </ul>`), 1800);
+  });
+}
+function getCandidateSummary() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const c = appState.applicants.find(a => a.id === appState.selectedCandidateId);
+      resolve(`
+        <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2"><i class="fa-solid fa-robot mr-1"></i> AI Profile Summary</h4>
+        <p class="text-zinc-600 dark:text-zinc-400"><strong>${c.name}</strong> shows strong alignment with role requirements. Top skills (${c.skills.join(', ')}) match 89% of job tags. Recommended for fast-track to Interview stage based on peer benchmarks.</p>`);
+    }, 1500);
+  });
+}
+function getInterviewQuestions() {
+  return new Promise(resolve => {
+    setTimeout(() => {
+      const c = appState.applicants.find(a => a.id === appState.selectedCandidateId);
+      resolve(`
+        <h4 class="font-bold text-purple-700 dark:text-purple-400 mb-2"><i class="fa-solid fa-comments mr-1"></i> AI Interview Questions</h4>
+        <ol class="list-decimal list-inside space-y-2 text-zinc-600 dark:text-zinc-400">
+          <li>Describe a project where you used ${c.skills[0] || 'your top skill'} end-to-end.</li>
+          <li>How would you optimize a system handling 10K requests/second?</li>
+          <li>Tell us about a time you disagreed with a teammate — how did you resolve it?</li>
+          <li>Walk us through your approach to debugging a production issue.</li>
+          <li>Why ${appState.jobs.find(j => j.id === c.jobId)?.companyName || 'our company'} and this role?</li>
+        </ol>`);
+    }, 1600);
+  });
+}
+function showAiLoading(el) {
+  el.classList.remove('hidden');
+  el.innerHTML = '<div class="flex items-center gap-3 text-zinc-500"><i class="fa-solid fa-circle-notch fa-spin text-purple-600"></i> Penny AI is thinking...</div>';
+}
+async function triggerResumeReview() {
+  const el = document.getElementById('resumeReviewOutput');
+  showAiLoading(el);
+  el.innerHTML = await getResumeReview();
+}
+async function triggerCandidateSummary() {
+  const el = document.getElementById('candidateAiOutput');
+  showAiLoading(el);
+  el.innerHTML = await getCandidateSummary();
+}
+async function triggerInterviewQuestions() {
+  const el = document.getElementById('candidateAiOutput');
+  showAiLoading(el);
+  el.innerHTML = await getInterviewQuestions();
+}
+
+/* ============================================================
+   TPO Pages
+   ============================================================ */
+function renderTpoDashboard() {
+  document.getElementById('upcomingDrives').innerHTML = appState.upcomingDrives.map(d => `
+    <div class="flex items-center justify-between p-4 rounded-2xl bg-zinc-50 dark:bg-zinc-800/50 border border-zinc-200/70 dark:border-zinc-700/60">
+      <div><p class="font-semibold">${d.company}</p><p class="text-xs text-zinc-500">${d.date} · ${d.type}</p></div>
+      <span class="text-sm font-medium text-purple-700">${d.slots} slots</span>
+    </div>`).join('');
+  document.getElementById('tpoActivityFeed').innerHTML = appState.tpoActivity.map(a => `
+    <div class="flex gap-3"><i class="fa-solid ${a.icon} ${a.color} mt-0.5"></i><div><p>${a.text}</p><p class="text-xs text-zinc-400">${a.time}</p></div></div>`).join('');
+}
+function renderTpoCrm() {
+  document.getElementById('tpoCrmTable').innerHTML = appState.companies.map(c => {
+    const statusClass = c.mouStatus === 'Active MoU' ? 'bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300' : 'bg-zinc-200 dark:bg-zinc-700 text-zinc-600 dark:text-zinc-300';
+    return `<tr class="border-b border-zinc-100 dark:border-zinc-800">
+      <td class="py-4 pr-4 font-semibold flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-gradient-to-br from-zinc-400 via-purple-600 to-purple-800 text-white flex items-center justify-center text-xs font-bold">${c.name[0]}</span>${c.name}</td>
+      <td class="py-4 pr-4">${c.industry}</td><td class="py-4 pr-4 text-zinc-500">${c.contact}</td>
+      <td class="py-4 pr-4"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${statusClass}">${c.mouStatus}</span></td>
+      <td class="py-4 text-zinc-500">${c.lastInteraction}</td></tr>`;
+  }).join('');
+}
+function renderCalendar() {
+  const grid = document.getElementById('calendarGrid');
+  let html = '';
+  for (let i = 0; i < 4; i++) html += '<div class="aspect-square"></div>';
+  for (let day = 1; day <= 31; day++) {
+    const ev = appState.calendarEvents.find(e => e.day === day);
+    const cls = ev ? `calendar-day has-event event-${ev.type}` : 'calendar-day';
+    html += `<div class="${cls} relative aspect-square flex items-center justify-center rounded-lg text-sm font-medium bg-zinc-50 dark:bg-zinc-800/50 hover:bg-purple-50 dark:hover:bg-purple-900/20 cursor-default border border-transparent hover:border-purple-300 dark:hover:border-purple-800" title="${ev ? ev.label : ''}">${day}</div>`;
+  }
+  grid.innerHTML = html;
+}
+
+/* ============================================================
+   Skill Web — Network canvas (per student, recruiter read-only view)
+   ============================================================ */
+const SKILL_LEVELS = ['', 'Beginner', 'Intermediate', 'Advanced', 'Expert'];
+const GROWTH_TIERS = [
+  { min: 0, label: 'Seedling' },
+  { min: 15, label: 'Sprouting' },
+  { min: 35, label: 'Growing' },
+  { min: 60, label: 'Blooming' },
+  { min: 85, label: 'Expert Web' }
+];
+
+function initSkillWebs() {
+  const saved = localStorage.getItem('pe-skill-web-student');
+  if (saved) {
+    try { appState.skillWebs['student-demo'] = JSON.parse(saved); } catch (e) { /* ignore */ }
+  }
+  if (!appState.skillWebs['student-demo']) {
+    appState.skillWebs['student-demo'] = {
+      ownerName: 'You',
+      nodes: [
+        { id: 'sd1', skill: 'Python', level: 3, x: 28, y: 35 },
+        { id: 'sd2', skill: 'React', level: 2, x: 55, y: 28 },
+        { id: 'sd3', skill: 'Node.js', level: 2, x: 72, y: 55 },
+        { id: 'sd4', skill: 'Data Science', level: 1, x: 35, y: 68 }
+      ],
+      edges: [
+        { from: 'sd1', to: 'sd4', relation: 'builds-on' },
+        { from: 'sd1', to: 'sd2', relation: 'related-to' },
+        { from: 'sd2', to: 'sd3', relation: 'builds-on' }
+      ]
+    };
+  }
+  appState.applicants.forEach((a, i) => {
+    if (appState.skillWebs[a.id]) return;
+    const n = a.skills.length;
+    const nodes = a.skills.map((skill, j) => ({
+      id: `${a.id}-n${j}`,
+      skill,
+      level: 2 + (j % 2),
+      x: 20 + (j % 3) * 28 + (i % 2) * 5,
+      y: 25 + Math.floor(j / 3) * 30 + (i % 3) * 4
+    }));
+    const edges = [];
+    for (let j = 1; j < nodes.length; j++) {
+      edges.push({ from: nodes[0].id, to: nodes[j].id, relation: j === 1 ? 'builds-on' : 'related-to' });
+    }
+    if (nodes.length > 2) edges.push({ from: nodes[1].id, to: nodes[2].id, relation: 'specializes-in' });
+    appState.skillWebs[a.id] = { ownerName: a.name, nodes, edges };
+  });
+}
+
+function getSkillWeb(id) {
+  initSkillWebs();
+  return appState.skillWebs[id] || { ownerName: 'Unknown', nodes: [], edges: [] };
+}
+
+function saveStudentSkillWeb() {
+  if (appState.skillWebs['student-demo']) {
+    localStorage.setItem('pe-skill-web-student', JSON.stringify(appState.skillWebs['student-demo']));
+  }
+}
+
+function calcWebGrowth(web) {
+  const nodes = web.nodes.length;
+  const edges = web.edges.length;
+  const avgLevel = nodes ? web.nodes.reduce((s, n) => s + n.level, 0) / nodes : 0;
+  const depth = calcWebDepth(web);
+  const score = Math.round(nodes * 4 + edges * 6 + avgLevel * 5 + depth * 8);
+  const tier = [...GROWTH_TIERS].reverse().find(t => score >= t.min) || GROWTH_TIERS[0];
+  return { nodes, edges, avgLevel: avgLevel.toFixed(1), depth, score, tier: tier.label };
+}
+
+function calcWebDepth(web) {
+  if (!web.nodes.length) return 0;
+  const adj = {};
+  web.nodes.forEach(n => { adj[n.id] = []; });
+  web.edges.forEach(e => { if (adj[e.from]) adj[e.from].push(e.to); });
+  let maxDepth = 0;
+  function dfs(id, visited, d) {
+    maxDepth = Math.max(maxDepth, d);
+    (adj[id] || []).forEach(next => {
+      if (!visited.has(next)) { visited.add(next); dfs(next, visited, d + 1); visited.delete(next); }
+    });
+  }
+  web.nodes.forEach(n => dfs(n.id, new Set([n.id]), 1));
+  return maxDepth;
+}
+
+function initSkillWebPage() {
+  appState.skillWebViewId = appState.currentStudentId;
+  appState.skillWebReadOnly = appState.currentUserType !== 'student';
+  appState.connectMode = false;
+  appState.connectSourceId = null;
+  const controls = document.getElementById('skillWebControls');
+  if (controls) controls.classList.toggle('hidden', appState.skillWebReadOnly);
+  document.getElementById('skillWebTitle').textContent = appState.skillWebReadOnly ? 'Skill Web (View)' : 'My Skill Web';
+  document.getElementById('skillWebSubtitle').textContent = appState.skillWebReadOnly
+    ? 'Read-only view of this student\'s skill growth network.'
+    : 'Map your skills, connect related abilities, and track your growth pattern.';
+  document.getElementById('skillSuggestions').innerHTML = appState.skillsList.map(s => `<option value="${s}">`).join('');
+  renderSkillWebCanvas('skillWebCanvas', 'skillWebSvg', 'skillWebNodes', appState.skillWebViewId, !appState.skillWebReadOnly);
+}
+
+function renderSkillWebCanvas(containerId, svgId, nodesId, webId, editable) {
+  const web = getSkillWeb(webId);
+  const container = document.getElementById(containerId);
+  const svg = document.getElementById(svgId);
+  const nodesEl = document.getElementById(nodesId);
+  if (!container || !svg || !nodesEl) return;
+
+  const growth = calcWebGrowth(web);
+  const isMainCanvas = containerId === 'skillWebCanvas';
+  const empty = document.getElementById('skillWebEmpty');
+  if (empty && isMainCanvas) empty.classList.toggle('hidden', web.nodes.length > 0);
+  const countEl = document.getElementById('skillWebNodeCount');
+  if (countEl && isMainCanvas) countEl.textContent = `${growth.nodes} skills · ${growth.edges} connections`;
+
+  const tierEl = document.getElementById('skillWebTier');
+  const scoreEl = document.getElementById('skillWebScore');
+  if (tierEl && isMainCanvas) tierEl.textContent = growth.tier;
+  if (scoreEl && isMainCanvas) scoreEl.textContent = `Score: ${growth.score}`;
+
+  const statsEl = document.getElementById('skillWebStats');
+  if (statsEl && isMainCanvas) {
+    statsEl.innerHTML = `
+      <div class="flex justify-between"><span class="text-zinc-500">Skills mapped</span><span class="font-bold">${growth.nodes}</span></div>
+      <div class="flex justify-between"><span class="text-zinc-500">Connections</span><span class="font-bold">${growth.edges}</span></div>
+      <div class="flex justify-between"><span class="text-zinc-500">Web depth</span><span class="font-bold">${growth.depth} layers</span></div>
+      <div class="flex justify-between"><span class="text-zinc-500">Avg proficiency</span><span class="font-bold">${growth.avgLevel}</span></div>`;
+  }
+
+  nodesEl.innerHTML = web.nodes.map(n => `
+    <div class="skill-node ${editable ? '' : 'readonly'}" data-node-id="${n.id}"
+         style="left:${n.x}%;top:${n.y}%;padding:${6 + n.level * 2}px ${10 + n.level * 2}px"
+         ${editable ? `onmousedown="startNodeDrag(event,'${n.id}')" onclick="onSkillNodeClick('${n.id}')"` : ''}>
+      ${n.skill}
+      <span class="node-level">${SKILL_LEVELS[n.level]}</span>
+    </div>`).join('');
+
+  requestAnimationFrame(() => drawSkillWebEdges(container, svg, web));
+}
+
+function drawSkillWebEdges(container, svg, web) {
+  const rect = container.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${rect.width} ${rect.height}`);
+  svg.innerHTML = web.edges.map(e => {
+    const from = web.nodes.find(n => n.id === e.from);
+    const to = web.nodes.find(n => n.id === e.to);
+    if (!from || !to) return '';
+    const x1 = (from.x / 100) * rect.width;
+    const y1 = (from.y / 100) * rect.height;
+    const x2 = (to.x / 100) * rect.width;
+    const y2 = (to.y / 100) * rect.height;
+    const mx = (x1 + x2) / 2;
+    const my = (y1 + y2) / 2 - 20;
+    return `<path class="skill-web-edge" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" />`;
+  }).join('');
+}
+
+let dragNodeId = null;
+function startNodeDrag(e, nodeId) {
+  if (!appState.skillWebReadOnly && appState.connectMode) return;
+  if (e.button !== 0) return;
+  e.preventDefault();
+  dragNodeId = nodeId;
+  const canvas = document.getElementById('skillWebCanvas');
+  const onMove = (ev) => {
+    if (!dragNodeId) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = Math.max(8, Math.min(92, ((ev.clientX - rect.left) / rect.width) * 100));
+    const y = Math.max(8, Math.min(92, ((ev.clientY - rect.top) / rect.height) * 100));
+    const web = getSkillWeb(appState.skillWebViewId);
+    const node = web.nodes.find(n => n.id === dragNodeId);
+    if (node) { node.x = x; node.y = y; renderSkillWebCanvas('skillWebCanvas', 'skillWebSvg', 'skillWebNodes', appState.skillWebViewId, true); }
+  };
+  const onUp = () => {
+    dragNodeId = null;
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('mouseup', onUp);
+    saveStudentSkillWeb();
+  };
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('mouseup', onUp);
+}
+
+function addSkillNode() {
+  const input = document.getElementById('newSkillInput');
+  const level = parseInt(document.getElementById('newSkillLevel').value, 10);
+  const skill = (input.value || '').trim();
+  if (!skill) return;
+  const web = getSkillWeb(appState.currentStudentId);
+  if (web.nodes.some(n => n.skill.toLowerCase() === skill.toLowerCase())) {
+    alert('This skill is already in your web.');
+    return;
+  }
+  const id = 'sd' + Date.now();
+  const angle = web.nodes.length * 1.2;
+  web.nodes.push({
+    id,
+    skill,
+    level,
+    x: 50 + Math.cos(angle) * 25,
+    y: 50 + Math.sin(angle) * 22
+  });
+  input.value = '';
+  saveStudentSkillWeb();
+  renderSkillWebCanvas('skillWebCanvas', 'skillWebSvg', 'skillWebNodes', appState.currentStudentId, true);
+}
+
+function toggleConnectMode() {
+  appState.connectMode = !appState.connectMode;
+  appState.connectSourceId = null;
+  const btn = document.getElementById('connectModeBtn');
+  const hint = document.getElementById('connectHint');
+  const wrapper = document.getElementById('skillWebWrapper');
+  if (btn) {
+    btn.textContent = appState.connectMode ? 'Cancel Connecting' : 'Start Connecting';
+    if (appState.connectMode) {
+      btn.className = 'w-full pe-btn py-2 rounded-full text-sm font-semibold text-white shadow-pe-glow transition';
+    } else {
+      btn.className = 'w-full py-2 rounded-full text-sm font-semibold border-2 border-purple-600 text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-900/20 transition';
+    }
+  }
+  if (hint) hint.classList.toggle('hidden', !appState.connectMode);
+  if (wrapper) wrapper.classList.toggle('connect-mode', appState.connectMode);
+  document.querySelectorAll('#skillWebNodes .skill-node').forEach(el => el.classList.remove('selected'));
+}
+
+function onSkillNodeClick(nodeId) {
+  if (!appState.connectMode) return;
+  if (!appState.connectSourceId) {
+    appState.connectSourceId = nodeId;
+    document.querySelectorAll('#skillWebNodes .skill-node').forEach(el => {
+      el.classList.toggle('selected', el.dataset.nodeId === nodeId);
+    });
+    return;
+  }
+  if (appState.connectSourceId === nodeId) return;
+  const relation = document.getElementById('edgeRelation').value;
+  const web = getSkillWeb(appState.currentStudentId);
+  const exists = web.edges.some(e =>
+    (e.from === appState.connectSourceId && e.to === nodeId) ||
+    (e.from === nodeId && e.to === appState.connectSourceId)
+  );
+  if (!exists) {
+    web.edges.push({ from: appState.connectSourceId, to: nodeId, relation });
+    saveStudentSkillWeb();
+  }
+  toggleConnectMode();
+  renderSkillWebCanvas('skillWebCanvas', 'skillWebSvg', 'skillWebNodes', appState.currentStudentId, true);
+}
+
+function openRecruiterSkillWeb(candidateId) {
+  const c = appState.applicants.find(a => a.id === candidateId);
+  const web = getSkillWeb(candidateId);
+  const growth = calcWebGrowth(web);
+  document.getElementById('recruiterSkillWebName').textContent = `${c?.name || 'Candidate'}'s Skill Web`;
+  document.getElementById('recruiterSkillWebTier').textContent = growth.tier;
+  renderSkillWebCanvas('recruiterSkillWebCanvas', 'recruiterSkillWebSvg', 'recruiterSkillWebNodes', candidateId, false);
+  document.getElementById('recruiterSkillWebStats').innerHTML = `
+    <div class="pe-card rounded-xl p-3"><p class="text-[10px] text-zinc-500">Skills</p><p class="font-bold text-lg">${growth.nodes}</p></div>
+    <div class="pe-card rounded-xl p-3"><p class="text-[10px] text-zinc-500">Connections</p><p class="font-bold text-lg">${growth.edges}</p></div>
+    <div class="pe-card rounded-xl p-3"><p class="text-[10px] text-zinc-500">Web Depth</p><p class="font-bold text-lg">${growth.depth}</p></div>
+    <div class="pe-card rounded-xl p-3"><p class="text-[10px] text-zinc-500">Growth Score</p><p class="font-bold text-lg text-purple-700">${growth.score}</p></div>`;
+  document.getElementById('recruiterSkillWebModal').classList.remove('hidden');
+  document.getElementById('recruiterSkillWebModal').classList.add('flex');
+}
+
+function closeRecruiterSkillWebModal() {
+  document.getElementById('recruiterSkillWebModal').classList.add('hidden');
+  document.getElementById('recruiterSkillWebModal').classList.remove('flex');
+}
+
+window.addEventListener('resize', () => {
+  if (document.getElementById('skillWebPage')?.classList.contains('active')) {
+    renderSkillWebCanvas('skillWebCanvas', 'skillWebSvg', 'skillWebNodes', appState.skillWebViewId, !appState.skillWebReadOnly);
+  }
+});
+
+/* ============================================================
+   Student Gateway
+   ============================================================ */
+function renderStudentGateway() {
+  const jobs = appState.jobs.filter(j => j.targetedUniversityIds.includes(appState.currentUniversityId));
+  document.getElementById('studentJobsList').innerHTML = jobs.length
+    ? jobs.map(j => renderJobCard(j)).join('')
+    : '<p class="text-zinc-500">No exclusive jobs at this time.</p>';
+}
+
+/* ============================================================
+   Privacy
+   ============================================================ */
+function toggleConfidential() {
+  appState.confidentialMode = document.getElementById('confidentialToggle').checked;
+  document.getElementById('confidentialStatus').textContent = appState.confidentialMode
+    ? 'Confidential Mode is ON — your profile is hidden from external recruiters.'
+    : 'Confidential Mode is OFF — your profile is visible to partnered employers.';
+}
+
+/* ============================================================
+   Animated Statistics (count-up)
+   ============================================================ */
+function animateStats() {
+  document.querySelectorAll('.stat-count').forEach(el => {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 1200;
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString();
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target.toLocaleString();
+    }
+    requestAnimationFrame(step);
+  });
+}
+
+/* ============================================================
+   App Init
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  initSkillWebs();
+  initFilters();
+  renderHeadlinesSection();
+  renderTrendingSection();
+  renderFeaturedJobs();
+  toggleConfidential();
+  updateNavForRole();
+});
+</script>
+
+
+</body>
+</html>

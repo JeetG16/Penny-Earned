@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jeet Gada | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: #000000;
+            color: #F5F5F7;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Navbar */
+        .navbar-glass {
+            background: rgba(21, 21, 22, 0.7);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Hero Gradient Glow */
+        .hero-glow {
+            background: radial-gradient(ellipse at center, rgba(41, 151, 255, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(180deg, #F5F5F7 0%, #86868B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Card Styling */
+        .card {
+            background: #151516;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Logo Styling */
+        .logo-jg {
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: #F5F5F7;
+        }
+
+        /* Browser Mockup Styles */
+        .browser-window {
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .browser-header {
+            background: #f5f5f5;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .browser-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .browser-content {
+            padding: 24px;
+            min-height: 250px;
+        }
+
+        .search-bar {
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 8px;
+            padding: 10px 16px;
+            width: 100%;
+            margin-top: 12px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .search-bar::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: #000000;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Experience Divider */
+        .exp-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+            margin: 24px 0;
+        }
+
+        /* Pill Button */
+        .pill-btn {
+            border-radius: 9999px;
+            padding: 12px 32px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .pill-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Tech Stack Pills */
+        .tech-pill {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(41, 151, 255, 0.1);
+            border: 1px solid rgba(41, 151, 255, 0.2);
+            border-radius: 20px;
+            font-size: 14px;
+            color: #2997FF;
+            margin: 4px;
+        }
+
+        /* Bento Grid */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(3, 200px);
+            gap: 16px;
+        }
+
+        .bento-card-1 {
+            grid-column: 1 / 3;
+            grid-row: 1 / 3;
+        }
+
+        .bento-card-2 {
+            grid-column: 3;
+            grid-row: 1;
+        }
+
+        .bento-card-3 {
+            grid-column: 4;
+            grid-row: 1;
+        }
+
+        .bento-card-4 {
+            grid-column: 3 / 5;
+            grid-row: 2;
+        }
+
+        .bento-card-5 {
+            grid-column: 1 / 3;
+            grid-row: 3;
+        }
+
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+
+            .bento-card-1,
+            .bento-card-2,
+            .bento-card-3,
+            .bento-card-4,
+            .bento-card-5 {
+                grid-column: 1;
+                grid-row: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar-glass fixed top-0 left-0 right-0 z-40 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="logo-jg">JG</span>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-[#86868B] hover:text-[#F5F5F7] transition-colors tracking-tight">About</a>
+                <a href="#experience" class="text-[#86868B] hover:text-[#F5F5F7] transition-colors tracking-tight">Experience</a>
+                <a href="#ventures" class="text-[#86868B] hover:text-[#F5F5F7] transition-colors tracking-tight">Ventures</a>
+                <a href="#contact" class="text-[#86868B] hover:text-[#F5F5F7] transition-colors tracking-tight">Contact</a>
+            </div>
+
+            <!-- Mobile Hamburger -->
+            <button id="mobile-menu-btn" class="md:hidden text-[#F5F5F7]">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu">
+        <button id="close-menu" class="absolute top-6 right-6 text-[#F5F5F7] text-2xl">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="#about" class="text-4xl text-[#F5F5F7] hover:text-[#2997FF] transition-colors">About</a>
+        <a href="#experience" class="text-4xl text-[#F5F5F7] hover:text-[#2997FF] transition-colors">Experience</a>
+        <a href="#ventures" class="text-4xl text-[#F5F5F7] hover:text-[#2997FF] transition-colors">Ventures</a>
+        <a href="#contact" class="text-4xl text-[#F5F5F7] hover:text-[#2997FF] transition-colors">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-glow min-h-screen flex items-center justify-center px-6 pt-20">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tight leading-none">
+                Jeet.
+            </h1>
+            <h2 class="text-5xl md:text-7xl font-bold mb-8 tracking-tight">
+                <span class="gradient-text">Pro. Creative.</span>
+            </h2>
+            <p class="text-xl md:text-2xl text-[#86868B] mb-12 max-w-2xl mx-auto leading-relaxed">
+                Leveraging technology to streamline operations and automate workflows. Specializing in MERN Stack and AI-Driven Automation.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#ventures" class="pill-btn bg-[#2997FF] text-white hover:bg-[#1a7fcc]">
+                    Currently Building
+                </a>
+                <a href="#contact" class="pill-btn border border-[#2997FF] text-[#2997FF] hover:bg-[#2997FF] hover:text-white">
+                    Contact Me
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold mb-16 text-center tracking-tight reveal">About.</h2>
+            
+            <div class="bento-grid">
+                <!-- Card 1: Main Bio -->
+                <div class="bento-card-1 card p-8 reveal">
+                    <h3 class="text-3xl font-bold mb-4 text-[#F5F5F7]">Profile</h3>
+                    <p class="text-[#86868B] text-lg leading-relaxed mb-4">
+                        I develop systems that improve efficiency and enhance user experience. 
+                        Experience in MERN apps, AI-driven automation pipelines, and business development.
+                    </p>
+                    <p class="text-[#86868B] text-lg leading-relaxed">
+                        Based in <span class="text-[#2997FF]">Mumbai, India</span>.
+                    </p>
+                </div>
+
+                <!-- Card 2: Stack -->
+                <div class="bento-card-2 card p-6 flex flex-col justify-center items-center text-center reveal">
+                    <i class="fas fa-code text-4xl text-[#2997FF] mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2 text-[#F5F5F7]">Stack</h4>
+                    <p class="text-[#86868B]">Full Scale Dev</p>
+                </div>
+
+                <!-- Card 3: Data -->
+                <div class="bento-card-3 card p-6 flex flex-col justify-center items-center text-center reveal">
+                    <i class="fas fa-chart-line text-4xl text-[#2997FF] mb-4"></i>
+                    <h4 class="text-xl font-semibold mb-2 text-[#F5F5F7]">Data</h4>
+                    <p class="text-[#86868B]">Insight Driven</p>
+                </div>
+
+                <!-- Card 4: Tech Stack -->
+                <div class="bento-card-4 card p-6 reveal">
+                    <h4 class="text-xl font-semibold mb-4 text-[#F5F5F7]">Tech Stack</h4>
+                    <div class="flex flex-wrap">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">React.js</span>
+                        <span class="tech-pill">Node.js</span>
+                        <span class="tech-pill">MongoDB</span>
+                        <span class="tech-pill">n8n</span>
+                        <span class="tech-pill">AWS</span>
+                        <span class="tech-pill">Git</span>
+                    </div>
+                </div>
+
+                <!-- Card 5: Soft Skills -->
+                <div class="bento-card-5 card p-6 reveal">
+                    <h4 class="text-xl font-semibold mb-4 text-[#F5F5F7]">Core Competencies</h4>
+                    <ul class="space-y-2 text-[#86868B]">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-[#2997FF] text-sm"></i>
+                            Strategic Planning
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-[#2997FF] text-sm"></i>
+                            Leadership (SAE Chairperson)
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-[#2997FF] text-sm"></i>
+                            Business Development
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold mb-16 text-center tracking-tight reveal">Experience.</h2>
+            
+            <div class="space-y-8">
+                <!-- Experience Item 1 -->
+                <div class="reveal">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-[#F5F5F7] mb-1">Embedded Systems Intern</h3>
+                            <p class="text-lg text-[#86868B]">SmowCode</p>
+                            <p class="text-base text-[#86868B] mt-2 max-w-2xl">Worked on communication workflows for ESP32 microcontrollers, contributing to HART protocol implementation.</p>
+                        </div>
+                        <p class="text-sm text-[#86868B] font-mono mt-2 md:mt-0">2025</p>
+                    </div>
+                    <div class="exp-divider"></div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="reveal">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-[#F5F5F7] mb-1">Frontend & AI Intern</h3>
+                            <p class="text-lg text-[#86868B]">ScholarRankAI</p>
+                            <p class="text-base text-[#86868B] mt-2 max-w-2xl">Developed reusable UI components in React.js, integrated automation workflows.</p>
+                        </div>
+                        <p class="text-sm text-[#86868B] font-mono mt-2 md:mt-0">2025</p>
+                    </div>
+                    <div class="exp-divider"></div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="reveal">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                        <div>
+                            <h3 class="text-2xl font-semibold text-[#F5F5F7] mb-1">Web Development Intern</h3>
+                            <p class="text-lg text-[#86868B]">Suvidha Foundation</p>
+                            <p class="text-base text-[#86868B] mt-2 max-w-2xl">Built responsive MERN-based pages, enhanced layout structure.</p>
+                        </div>
+                        <p class="text-sm text-[#86868B] font-mono mt-2 md:mt-0">2025</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ventures Section -->
+    <section id="ventures" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-5xl md:text-6xl font-bold mb-4 text-center tracking-tight reveal">Ventures.</h2>
+            <p class="text-xl text-[#86868B] text-center mb-16 reveal">Innovations under our umbrella.</p>
+
+            <!-- Venture 1: pennyearned.co -->
+            <div class="mb-24 reveal">
+                <div class="card p-8 md:p-12">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="order-2 md:order-1">
+                            <h3 class="text-4xl font-bold mb-4 text-[#F5F5F7]">pennyearned.co</h3>
+                            <p class="text-lg text-[#86868B] mb-6 leading-relaxed">
+                                A platform connecting ambitious professionals with premium opportunities. 
+                                Where ambition meets opportunity.
+                            </p>
+                            <a href="https://pennyearned.co" target="_blank" class="pill-btn inline-block bg-[#2997FF] text-white hover:bg-[#1a7fcc]">
+                                Visit pennyearned.co
+                            </a>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <div class="browser-window">
+                                <div class="browser-header">
+                                    <div class="browser-dot bg-red-500"></div>
+                                    <div class="browser-dot bg-yellow-500"></div>
+                                    <div class="browser-dot bg-green-500"></div>
+                                    <div class="flex-1"></div>
+                                    <div class="text-xs text-gray-600">pennyearned.co</div>
+                                </div>
+                                <div class="browser-content" style="background: linear-gradient(135deg, #1e3a8a 0%, #fbbf24 100%);">
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6">
+                                        <div class="flex gap-4 mb-6">
+                                            <div class="px-4 py-2 bg-white/20 rounded text-white text-sm font-medium">Find Jobs</div>
+                                            <div class="px-4 py-2 bg-white/20 rounded text-white text-sm font-medium">Login</div>
+                                        </div>
+                                        <h4 class="text-2xl font-bold text-white mb-2">Where Ambition Meets Opportunity</h4>
+                                        <p class="text-white/80 text-sm mb-4">Discover premium career opportunities</p>
+                                        <input type="text" class="search-bar" placeholder="Search for your next opportunity...">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venture 2: neighbourgoods.co -->
+            <div class="reveal">
+                <div class="card p-8 md:p-12">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <div class="browser-window">
+                                <div class="browser-header">
+                                    <div class="browser-dot bg-red-500"></div>
+                                    <div class="browser-dot bg-yellow-500"></div>
+                                    <div class="browser-dot bg-green-500"></div>
+                                    <div class="flex-1"></div>
+                                    <div class="text-xs text-gray-600">neighbourgoods.co</div>
+                                </div>
+                                <div class="browser-content" style="background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%);">
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-lg p-6">
+                                        <div class="px-4 py-2 bg-white/20 rounded text-white text-sm inline-block mb-6 font-medium">Shop Local</div>
+                                        <h4 class="text-2xl font-bold text-white mb-4">Your Neighborhood, Delivered Fresh</h4>
+                                        <div class="flex gap-4">
+                                            <div class="flex-1 bg-white/20 rounded p-3 text-center">
+                                                <div class="text-2xl mb-2">🥖</div>
+                                                <div class="text-white text-xs font-medium">Bakery</div>
+                                            </div>
+                                            <div class="flex-1 bg-white/20 rounded p-3 text-center">
+                                                <div class="text-2xl mb-2">🥬</div>
+                                                <div class="text-white text-xs font-medium">Produce</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-4xl font-bold mb-4 text-[#F5F5F7]">neighbourgoods.co</h3>
+                            <p class="text-lg text-[#86868B] mb-6 leading-relaxed">
+                                Connecting local businesses with their communities. 
+                                Fresh, local, delivered to your door.
+                            </p>
+                            <a href="https://neighbourgoods.co" target="_blank" class="pill-btn inline-block bg-[#f97316] text-white hover:bg-[#ea580c]">
+                                Visit neighbourgoods.co
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-16 px-6 border-t border-[rgba(255,255,255,0.05)]">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-[#F5F5F7]">Contact</h4>
+                    <ul class="space-y-2 text-[#86868B]">
+                        <li><a href="tel:+919421540158" class="hover:text-[#2997FF] transition-colors">+91 94215 40158</a></li>
+                        <li><a href="mailto:jeet.gada@somaiya.edu" class="hover:text-[#2997FF] transition-colors">jeet.gada@somaiya.edu</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-[#F5F5F7]">Social</h4>
+                    <ul class="space-y-2 text-[#86868B]">
+                        <li><a href="#" class="hover:text-[#2997FF] transition-colors">LinkedIn</a></li>
+                        <li><a href="mailto:jeet.gada@somaiya.edu" class="hover:text-[#2997FF] transition-colors">Email</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-[#F5F5F7]">Sitemap</h4>
+                    <ul class="space-y-2 text-[#86868B]">
+                        <li><a href="#about" class="hover:text-[#2997FF] transition-colors">About</a></li>
+                        <li><a href="#experience" class="hover:text-[#2997FF] transition-colors">Experience</a></li>
+                        <li><a href="#ventures" class="hover:text-[#2997FF] transition-colors">Ventures</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4 text-[#F5F5F7]">Location</h4>
+                    <p class="text-[#86868B]">Mumbai, India</p>
+                </div>
+            </div>
+            <div class="text-center pt-8 border-t border-[rgba(255,255,255,0.05)]">
+                <p class="text-[#86868B] text-sm">
+                    © 2025 Jeet Gada. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenu = document.getElementById('close-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('active');
+        });
+
+        // Close menu when clicking on links
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll Reveal Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Trigger initial reveal for hero
+        window.addEventListener('load', () => {
+            const hero = document.querySelector('.hero-glow .reveal');
+            if (hero) {
+                setTimeout(() => {
+                    hero.classList.add('active');
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
